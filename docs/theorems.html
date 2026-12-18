@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Results · SLE bubbles in Lean</title><link rel="icon" href="icon.svg"><link rel="stylesheet" href="style.css"></head>
+<body id="top"><header><div class="wrap bar"><a class="brand" href="index.html">SLE bubbles <span>in Lean</span></a>
+<nav aria-label="Guide"><a href="index.html">Overview</a> <a href="theorems.html" aria-current="page">Results</a> <a href="examples.html">Examples</a> <a href="imports.html">Imports</a> <a href="reproduce.html">Verification</a></nav></div></header>
+<main class="wrap"><div class="eyebrow">02 / 05 · Results</div><h1>From claim to code</h1><p>Here h = 8/κ − 1 and kᵣ(q) = Im q / |q − r|². The <a href="Review.md">review sheet</a> gives source pages and the <a href="Statements.txt">Lean export</a> includes definitions. Each result below has a checked type.</p><div class="table"><table><thead><tr><th>Question</th><th>Scope</th><th>Lean declaration</th></tr></thead><tbody><tr><td><a href="#SLE.same_curve_iff_clock">Clocks and ordered curves</a></td><td>Thesis (3.5) · paper (2.2) · additional comparison</td><td><code>SLE.same_curve_iff_clock</code></td></tr><tr><td><a href="#SLE.RelativeTest.integral_tendsto_ae">Testing a limit through representatives</a></td><td>Reusable measure theory</td><td><code>SLE.RelativeTest.integral_tendsto_ae</code></td></tr><tr><td><a href="#Thesis.Bridge.proposition_1_1_5">The ordinary bubble</a></td><td>Thesis Thm. 3.3.4 and Prop. 1.1.5 · paper Thm. 2.1 and Prop. 1.5</td><td><code>Thesis.Bridge.proposition_1_1_5</code></td></tr><tr><td><a href="#SLE.Ordinary.law_unique">Uniqueness after forgetting speed</a></td><td>Ordered measure · fixed κ and real root</td><td><code>SLE.Ordinary.law_unique</code></td></tr><tr><td><a href="#SLE.Ordinary.diameter_endpoint">Diameter cutoff</a></td><td>Extension · root zero</td><td><code>SLE.Ordinary.diameter_endpoint</code></td></tr><tr><td><a href="#SLE.radius_of_bijOn">Conformal radius by a chart</a></td><td>Thesis (1.9) · paper (1.9) · comparison</td><td><code>SLE.radius_of_bijOn</code></td></tr><tr><td><a href="#SLE.Ordinary.moment">Pinned Gamma moment</a></td><td>Thesis Prop. 1.1.5 · paper Prop. 1.5</td><td><code>SLE.Ordinary.moment</code></td></tr><tr><td><a href="#SLE.Ordinary.integrate">Enclosure and erasing a mark</a></td><td>Thesis Lemma 4.3.1 · paper Lemma 5.1</td><td><code>SLE.Ordinary.integrate</code></td></tr><tr><td><a href="#SLE.Ordinary.normalizedRadius_law">A fixed interior mark</a></td><td>Extension · real root r and q in the upper half-plane</td><td><code>SLE.Ordinary.normalizedRadius_law</code></td></tr><tr><td><a href="#SLE.random_mark">A random interior mark</a></td><td>Extension · compact window K of positive planar area in the upper half-plane</td><td><code>SLE.random_mark</code></td></tr><tr><td><a href="#SLE.Ordinary.interiorRatio_indep">The actual planar interior</a></td><td>Extension · same sampling rule on representatives</td><td><code>SLE.Ordinary.interiorRatio_indep</code></td></tr></tbody></table></div><section id="SLE.same_curve_iff_clock"><div class="eyebrow">Thesis (3.5) · paper (2.2) · additional comparison</div><h2>Clocks and ordered curves</h2>
+<p>For finite continuous planar paths with no constant time interval, equality in the completion is equivalent to one endpoint-preserving change of clock.</p><p>Take simultaneous limits of aligning clocks and their inverses. Strict order on both sides excludes jumps. A paused triangle explains the hypothesis.</p><details><summary>Lean statement · SLE.same_curve_iff_clock</summary>
+<pre>SLE.same_curve_iff_clock {p q : Thesis.Rooted.Plane} (hp : SLE.NoPause p) (hq : SLE.NoPause q) :
+  Thesis.Rooted.quotientPath p = Thesis.Rooted.quotientPath q ↔ ∃ σ, p = ContinuousMap.comp q (↑σ).toContinuousMap</pre></details><a href="../SLE/Alignment.lean">Open the proof in Alignment.lean</a></section><section id="SLE.RelativeTest.integral_tendsto_ae"><div class="eyebrow">Reusable measure theory</div><h2>Testing a limit through representatives</h2>
+<p>Finite measures are observed by a measurable map to a metric Borel space. If their images tend weakly to the image of a specified limit, bounded measurable tests converge under relative continuity almost everywhere at that limit.</p><p>Test continuity against all representatives. Approximate from below by Lipschitz envelopes on the target, then repeat with the negative test.</p><details><summary>Lean statement · SLE.RelativeTest.integral_tendsto_ae</summary>
+<pre>SLE.RelativeTest.integral_tendsto_ae.{u_1, u_2, u_3} {X : Type u_1} {Y : Type u_2} [MetricSpace Y] {π : X → Y}
+  {f : X → ℝ} {C : ℝ} [MeasurableSpace X] [MeasurableSpace Y] [BorelSpace Y] {ι : Type u_3} {l : Filter ι}
+  {μ : ι → MeasureTheory.FiniteMeasure X} {ν : MeasureTheory.FiniteMeasure X}
+  (h : ∀ᵐ (x : X) ∂↑ν, SLE.RelativeTestAt π f x) (hm : Measurable π) (hf : Measurable f) (hC : ∀ (x : X), ‖f x‖ ≤ C)
+  (hw : Filter.Tendsto (fun i =&gt; (μ i).map π) l (nhds (ν.map π))) :
+  Filter.Tendsto (fun i =&gt; ∫ (x : X), f x ∂↑(μ i)) l (nhds (∫ (x : X), f x ∂↑ν))</pre></details><a href="../SLE/Measure.lean">Open the proof in Measure.lean</a></section><section id="Thesis.Bridge.proposition_1_1_5"><div class="eyebrow">Thesis Thm. 3.3.4 and Prop. 1.1.5 · paper Thm. 2.1 and Prop. 1.5</div><h2>The ordinary bubble</h2>
+<p>For 0 &lt; κ &lt; 4 and force weight zero, the construction supplies chords, a rooted bubble law and the pinned radius formula. Endpoint normalization is ε⁻ʰ with h = 8/κ − 1, from ε to 0.</p><p>Use the Brownian driver and identify the ordered limit after a strict outer-radius cut. Prove the limiting paths avoid i before passing to marked representatives.</p><details><summary>Lean statement · Thesis.Bridge.proposition_1_1_5</summary>
+<pre>Thesis.Bridge.proposition_1_1_5 {κ : ℝ} (hk : 0 &lt; κ) (hk&#x27; : κ &lt; 4) :
+  ∃ p,
+    Thesis.Rooted.PlanarChords Thesis.Boundary.pathLaw Thesis.Transience.coord (√κ) p ∧
+      ∃ μ,
+        Thesis.Rooted.Bubble (√κ) Thesis.Boundary.pathLaw p μ ∧
+          MeasureTheory.SigmaFinite (Thesis.Rooted.ordered μ) ∧
+            (Thesis.Rooted.ordered μ) Set.univ = ⊤ ∧
+              Thesis.Rooted.WeakEndpoint (√κ) Thesis.Boundary.pathLaw p (Thesis.Rooted.ordered μ) ∧
+                (∀ s &gt; 0, μ.real (Thesis.Rooted.above s) = Thesis.Boundary.cutoffMass (√κ) s) ∧
+                  μ.real Thesis.Rooted.encloses = Thesis.Angle.massConstant (Thesis.Radius.shape √κ) ∧
+                    0 &lt; μ Thesis.Rooted.encloses ∧
+                      μ Thesis.Rooted.encloses &lt; ⊤ ∧
+                        MeasureTheory.NullMeasurableSet Thesis.Rooted.encloses μ ∧
+                          MeasureTheory.IsProbabilityMeasure μ[|Thesis.Rooted.encloses] ∧ Thesis.Rooted.Formula κ μ</pre></details><a href="../SLE/Internal/Construction.lean">Open the proof in Internal/Construction.lean</a></section><section id="SLE.Ordinary.law_unique"><div class="eyebrow">Ordered measure · fixed κ and real root</div><h2>Uniqueness after forgetting speed</h2>
+<p>Two realizations at the same parameter yield the same measure on ordered curves at every real root.</p><p>Compare the finite restrictions at zero, then use translation. The conclusion leaves the choice of parametrization open.</p><details><summary>Lean statement · SLE.Ordinary.law_unique</summary>
+<pre>SLE.Ordinary.law_unique {κ : ℝ} (B D : SLE.Ordinary κ) (r : ℝ) : B.law r = D.law r</pre></details><a href="../SLE/Bubble.lean">Open the proof in Bubble.lean</a></section><section id="SLE.Ordinary.diameter_endpoint"><div class="eyebrow">Extension · root zero</div><h2>Diameter cutoff</h2>
+<p>The rescaled chord measures restricted to diameter &gt; s converge weakly to the same restriction of the bubble measure, for each s &gt; 0.</p><p>Dilation and σ-finiteness rule out positive atoms. Restrict the outer-radius limit at s/2 across a boundary of mass zero. The tail scales as s⁻ʰ.</p><details><summary>Lean statement · SLE.Ordinary.diameter_endpoint</summary>
+<pre>SLE.Ordinary.diameter_endpoint {κ : ℝ} (B : SLE.Ordinary κ) {s : ℝ} (hs : 0 &lt; s) :
+  ∃ ν,
+    ↑ν = (B.law 0).restrict {x | s &lt; SLE.diameter x} ∧
+      Filter.Tendsto (B.gaugeChords SLE.diameter s) (nhdsWithin 0 (Set.Ioi 0)) (nhds ν)</pre></details><a href="../SLE/Cutoff.lean">Open the proof in Cutoff.lean</a></section><section id="SLE.radius_of_bijOn"><div class="eyebrow">Thesis (1.9) · paper (1.9) · comparison</div><h2>Conformal radius by a chart</h2>
+<p>Given a holomorphic bijection from the unit disk to the domain sending zero to the mark, the extremal radius equals the norm of its derivative at zero.</p><p>Derive holomorphicity of the inverse, then apply Schwarz’s lemma. The theorem starts with the chart and leaves uniformization existence open.</p><details><summary>Lean statement · SLE.radius_of_bijOn</summary>
+<pre>SLE.radius_of_bijOn {D : Set ℂ} {f : ℂ → ℂ} {z : ℂ} (hf : DifferentiableOn ℂ f (Metric.ball 0 1))
+  (hb : Set.BijOn f (Metric.ball 0 1) D) (hz : f 0 = z) : SLE.extremalRadius D z = ‖deriv f 0‖</pre></details><a href="../SLE/Chart.lean">Open the proof in Chart.lean</a></section><section id="SLE.Ordinary.moment"><div class="eyebrow">Thesis Prop. 1.1.5 · paper Prop. 1.5</div><h2>Pinned Gamma moment</h2>
+<p>At root zero condition on enclosing i. Set R = Rad(D,i)/2, γ = √κ, Q = 2/γ + γ/2 and Δ = α(Q − α/2)/2. The moment of R to power 2Δ − 2 is finite exactly when γ/2 &lt; α &lt; Q + 2/γ.</p><p>The angle diffusion gives the Gamma ratio. The extended nonnegative integral also records divergence at both endpoints.</p><details><summary>Lean statement · SLE.Ordinary.moment</summary>
+<pre>SLE.Ordinary.moment {κ : ℝ} (B : SLE.Ordinary κ) (α : ℝ) :
+  ∫⁻ (x : Thesis.Rooted.Root),
+      ENNReal.ofReal
+        ((Thesis.Rooted.planarRadius x / 2) ^ (2 * Thesis.Radius.delta (√κ) α - 2)) ∂B.lift[|Thesis.Rooted.encloses] =
+    if √κ / 2 &lt; α ∧ α &lt; Thesis.Radius.Q √κ + 2 / √κ then
+      ENNReal.ofReal (Real.Gamma (2 * α / √κ - 1) * Real.Gamma (8 / κ + 1 - 2 * α / √κ) / Real.Gamma (8 / κ - 1))
+    else ⊤</pre></details><a href="../SLE/Bubble.lean">Open the proof in Bubble.lean</a></section><section id="SLE.Ordinary.integrate"><div class="eyebrow">Thesis Lemma 4.3.1 · paper Lemma 5.1</div><h2>Enclosure and erasing a mark</h2>
+<p>For a nonnegative measurable test, integrate conditional laws over q in the upper half-plane with intensity c∗ kᵣ(q)ʰ. Divide the test by the enclosed Euclidean area.</p><p>Use the enclosure mass and Tonelli. Integrating the enclosure indicator over marks supplies exactly the area being cancelled.</p><details><summary>Lean statement · SLE.Ordinary.integrate</summary>
+<pre>SLE.Ordinary.integrate {κ : ℝ} (B : SLE.Ordinary κ) (r : ℝ) {F : Thesis.Rooted.Curve → ENNReal} (hF : Measurable F) :
+  ∫⁻ (x : Thesis.Rooted.Curve), F x ∂B.law r =
+    ∫⁻ (q : ℂ) in Thesis.Geometry.upper,
+      SLE.normalization κ * ENNReal.ofReal (Thesis.Enclosure.weight r q ^ (8 / κ - 1)) *
+        ∫⁻ (x : Thesis.Rooted.Curve), (Thesis.Enclosure.area x)⁻¹ * F x ∂(B.law r)[|Thesis.Enclosure.E q]</pre></details><a href="../SLE/Bubble.lean">Open the proof in Bubble.lean</a></section><section id="SLE.Ordinary.normalizedRadius_law"><div class="eyebrow">Extension · real root r and q in the upper half-plane</div><h2>A fixed interior mark</h2>
+<p>Given enclosure of q, the law of Rad(D,q)/(2 Im q) equals the pinned probability law at i for root zero.</p><p>Map q to i and the root to zero. Control the real pole for this fixed mark and cancel the derivative against the height change.</p><details><summary>Lean statement · SLE.Ordinary.normalizedRadius_law</summary>
+<pre>SLE.Ordinary.normalizedRadius_law {κ : ℝ} (B : SLE.Ordinary κ) (r : ℝ) {q : ℂ} (hq : 0 &lt; q.im) :
+  MeasureTheory.Measure.map (SLE.normalizedRadius q) (B.law r)[|Thesis.Enclosure.E q] =
+    MeasureTheory.Measure.map (SLE.normalizedRadius Complex.I) (B.law 0)[|Thesis.Enclosure.E Complex.I]</pre></details><a href="../SLE/MovingMark.lean">Open the proof in MovingMark.lean</a></section><section id="SLE.random_mark"><div class="eyebrow">Extension · compact window K of positive planar area in the upper half-plane</div><h2>A random interior mark</h2>
+<p>On the normalized restriction of area on K times bubble measure to enclosed pairs, the mark and normalized radius are independent. The location density is proportional to kᵣ(q)ʰ.</p><p>Prove joint measurability before integrating the fixed-mark law. The normalizing mass is finite and positive. The joint pushforward factors into its marginals.</p><details><summary>Lean statement · SLE.random_mark</summary>
+<pre>SLE.random_mark {κ : ℝ} (hk : 0 &lt; κ) (hk&#x27; : κ &lt; 4) :
+  ∃ B,
+    ∀ (r : ℝ) (K : Set ℂ),
+      IsCompact K →
+        K ⊆ Thesis.Geometry.upper →
+          0 &lt; MeasureTheory.volume K →
+            MeasureTheory.IsProbabilityMeasure (B.randomMarked r K) ∧
+              ProbabilityTheory.IndepFun Prod.fst SLE.randomRadius (B.randomMarked r K) ∧
+                MeasureTheory.Measure.map (fun p =&gt; (p.1, SLE.normalizedRadius p.1 p.2)) (B.randomMarked r K) =
+                  (SLE.markLaw κ r K).prod
+                    (MeasureTheory.Measure.map (SLE.normalizedRadius Complex.I)
+                      (B.law 0)[|Thesis.Enclosure.E Complex.I])</pre></details><a href="../SLE/RandomMark.lean">Open the proof in RandomMark.lean</a></section><section id="SLE.Ordinary.interiorRatio_indep"><div class="eyebrow">Extension · same sampling rule on representatives</div><h2>The actual planar interior</h2>
+<p>Independence holds when the radius is evaluated directly in the component of the planar complement containing the mark.</p><p>Identify the bounded component for simple representatives almost surely. Transfer the ordered observable and its independence across that equality.</p><details><summary>Lean statement · SLE.Ordinary.interiorRatio_indep</summary>
+<pre>SLE.Ordinary.interiorRatio_indep {κ : ℝ} (B : SLE.Ordinary κ) (r : ℝ) {K : Set ℂ} (hK : IsCompact K)
+  (hu : K ⊆ Thesis.Geometry.upper) (hp : 0 &lt; MeasureTheory.volume K) :
+  ProbabilityTheory.IndepFun Prod.fst (SLE.interiorRatio r) (B.randomMarkedLift r K)</pre></details><a href="../SLE/RandomMarkGeometry.lean">Open the proof in RandomMarkGeometry.lean</a></section>
+<div class="next"><a href="#top">Back to top ↑</a><a href="examples.html">Examples →</a></div>
+</main><footer class="wrap"><span>MIT · 1.0.0</span><a href="../README.md">Project README</a></footer></body></html>

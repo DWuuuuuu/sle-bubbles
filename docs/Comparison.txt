@@ -1,0 +1,48 @@
+PASS 42 matching Lean outputs from the original Stage12 and the extracted package
+The comparison includes printed definitions and theorem types.
+Only surrounding whitespace on each extracted block was stripped.
+It does not compare proof terms or prove correspondence with informal mathematics.
+SHA-256 of combined matching output: 3675f9bbdcf5cf8a2aa717a8d3de0ace653b7c7f3b1e9f63247c20097fedffa8
+
+#print Thesis.Rooted.Clock
+#print Thesis.Rooted.frechet
+#print Thesis.Rooted.Curve
+#print Thesis.Rooted.quotientPath
+#print Thesis.Rooted.Arc
+#print Thesis.Rooted.Root
+#print Thesis.Rooted.SimpleArc
+#print Thesis.Rooted.SimpleRoot
+#print Thesis.Rooted.PlanarChord
+#print Thesis.Rooted.PlanarChords
+#print Thesis.Rooted.Bubble
+#print Thesis.Rooted.ordered
+#print Thesis.Rooted.experiments
+#print Thesis.Rooted.WeakEndpoint
+#print Thesis.Rooted.regionAbove
+#print Thesis.Rooted.AtCut
+#print Thesis.Rooted.ArcTest
+#print Thesis.Rooted.scaleTest
+#print Thesis.Rooted.domain
+#print Thesis.Rooted.encloses
+#print Thesis.Rooted.planarRadius
+#print Thesis.Rooted.Formula
+#print Thesis.Radius.delta
+#print Thesis.Radius.Q
+#print Thesis.Radius.shape
+#print Thesis.Angle.massConstant
+#print Thesis.Enclosure.E
+#print Thesis.Enclosure.openWind
+#print Thesis.Enclosure.law
+#print Thesis.Enclosure.area
+#print Thesis.Enclosure.weight
+#print Thesis.Enclosure.intensity
+#print Thesis.Enclosure.mixture
+#check Thesis.Bridge.avoids
+#check Thesis.Bridge.regular_limit
+#check Thesis.Bridge.canonical
+#check Thesis.Bridge.proposition_1_1_5
+#check Thesis.Bridge.unique_ordered
+#check Thesis.Enclosure.lemma_4_3_1
+#check Thesis.Enclosure.shifted_inside
+#check Thesis.Enclosure.clear_ae
+#check Thesis.Enclosure.covariance

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Overview · SLE bubbles in Lean</title><link rel="icon" href="icon.svg"><link rel="stylesheet" href="style.css"></head>
+<body id="top"><header><div class="wrap bar"><a class="brand" href="index.html">SLE bubbles <span>in Lean</span></a>
+<nav aria-label="Guide"><a href="index.html" aria-current="page">Overview</a> <a href="theorems.html">Results</a> <a href="examples.html">Examples</a> <a href="imports.html">Imports</a> <a href="reproduce.html">Verification</a></nav></div></header>
+<main class="wrap">
+<div class="hero"><div>
+<div class="eyebrow">Ordinary SLE · 0 &lt; κ &lt; 4 · ρ = 0</div>
+<h1>A bubble and its interior mark</h1>
+<p class="lead">How much does the location of a point tell us about the conformal radius it sees? With the sampling rule below, dividing the radius by twice the point’s height makes the two independent.</p>
+<p><a href="theorems.html#SLE.random_mark">Read the theorem →</a> &nbsp; <a href="examples.html">Try a calculation</a></p>
+</div>
+<figure>
+<svg viewBox="0 0 390 286" role="img" aria-label="Schematic of a loop rooted at r on the real axis enclosing q in a rectangular sampling window K. A dashed segment marks the height Im q.">
+<path d="M18 250H372" stroke="#162f40" stroke-width="1.6"/>
+<rect x="153" y="56" width="191" height="129" rx="2" fill="#fff9ed" stroke="#a54528" stroke-width="1.5" stroke-dasharray="5 4"/>
+<path d="M129 250 C54 224 18 156 69 108 C119 66 123 11 199 24 C256 33 225 66 280 85 C336 109 318 182 247 189 C194 194 192 237 129 250Z" fill="#afd9ce" fill-opacity=".62" stroke="#076660" stroke-width="3.3"/>
+<path d="M216 123V250" stroke="#a54528" stroke-width="1.6" stroke-dasharray="4 4"/>
+<circle cx="129" cy="250" r="4.5" fill="#162f40"/><circle cx="216" cy="123" r="5" fill="#a54528"/>
+<g font-family="Georgia,serif" font-size="21" font-style="italic" fill="#162f40">
+<text x="122" y="275">r</text><text x="229" y="122">q</text><text x="219" y="222">Im q</text>
+<text x="319" y="80" fill="#a54528">K</text><text x="87" y="117" fill="#075b53">η</text>
+<text x="29" y="40">ℍ</text><text x="354" y="273">ℝ</text></g></svg>
+<figcaption>One enclosed pair (q, η). Schematic only.</figcaption></figure></div>
+<div class="pane cols">
+<div><h3>1 · Form a product measure</h3><p>Fix a real root r. Take planar area on a compact window K of positive area in the upper half-plane, times the bubble measure at r.</p></div>
+<div><h3>2 · Keep enclosed marks</h3><p>Restrict to loops enclosing q, then divide by the total mass. A loop receives weight proportional to the area of its interior inside K.</p></div>
+<div><h3>3 · Normalize the radius</h3><p>Use the bounded component D containing q. Its conformal radius divided by 2 Im q lies in (0, 1] almost surely.</p></div>
+</div>
+<div class="math">U = Rad(D, q) / (2 Im q) &nbsp; &nbsp; Law(q, U) = Law(q) ⊗ ν<sub>κ</sub></div>
+<p>The mark has density proportional to (Im q / |q − r|²)<sup>8/κ − 1</sup> on K. The other factor ν<sub>κ</sub> is the normalized radius law at i under the bubble rooted at zero conditioned to enclose i. A loop drawn from another probability law and then marked uniformly inside it need not have this property.</p>
+<p><a href="RandomMark.md">Sampling and proof</a> · <a href="MovingMark.md">Moving a fixed mark</a> · <a href="Mathematics.md">Mathematical details</a></p>
+<section><h2>From the endpoint limit to a radius law</h2>
+<p>The starting point is the ordinary case of the endpoint limit attributed to Zhan and the radius formula in Da Wu’s thesis. The library constructs the Brownian realization, proves the moment formula including divergence and recovers the ordered law by integrating over marks.</p>
+<p>The extensions compare clocks on paths with no pauses, change the endpoint cutoff to diameter, move the interior point and retain a random mark. The <a href="theorems.html">result map</a> separates these contributions. The <a href="Provenance.md">source record</a> documents AI assistance and scope.</p></section>
+
+<div class="next"><a href="#top">Back to top ↑</a><a href="theorems.html">Results →</a></div>
+</main><footer class="wrap"><span>MIT · 1.0.0</span><a href="../README.md">Project README</a></footer></body></html>

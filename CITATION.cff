@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "Please cite this software and the mathematical sources that you use. See docs/Provenance.md."
+type: software
+title: "SLE bubbles in Lean"
+version: "1.0.0"
+date-released: "2026-12-18"
+license: MIT
+repository-code: "https://github.com/DWuuuuuu/sle-bubbles"
+authors:
+  - family-names: Wu
+    given-names: Da
+abstract: >-
+  A Lean 4 formalization of ordinary SLE bubbles for 0 < kappa < 4.
+  It includes ordered planar curves, weak convergence, conformal radius,
+  random interior marks and independent exponential holding times.
+  See docs/Provenance.md for the extraction and AI assistance record.
+keywords:
+  - Lean
+  - SLE
+  - probability
+  - conformal radius
+  - weak convergence

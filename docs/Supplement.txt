@@ -1,0 +1,57 @@
+PASS 2 supplementary modules, 9 public theorems and 12 named declarations
+replaying Brackets
+replaying BubbleClock
+
+'BubbleClock.pinned' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BubbleClock.clock_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BubbleClock.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BubbleClock.finite_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BubbleClock.product_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BubbleClock.rate_conversion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Brackets.weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Brackets.residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Brackets.residual_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Brackets.residual_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Brackets.clipped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Brackets.mixture_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+BubbleClock.pinned {κ : ℝ} (B : SLE.Ordinary κ) : Thesis.Radius.LimitLaw (√κ) B.radiusLaw
+BubbleClock.clock_law.{u_1} {κ : ℝ} (B : SLE.Ordinary κ) {Ω : Type u_1} [MeasurableSpace Ω]
+  {μ : MeasureTheory.Measure Ω} {X : ℕ → Ω → ℝ} (hc : Thesis.Radius.Clocks (√κ) μ X) :
+  MeasureTheory.Measure.map (Thesis.Radius.model X) μ = B.radiusLaw
+BubbleClock.joint {κ : ℝ} (B : SLE.Ordinary κ) :
+  ∃ Ω x μ X,
+    MeasureTheory.IsProbabilityMeasure μ ∧
+      Thesis.Radius.Clocks (√κ) μ X ∧
+        ∀ (r : ℝ) (K : Set ℂ),
+          MeasurableSet K →
+            K ⊆ Thesis.Geometry.upper →
+              MeasureTheory.Measure.map (fun p => (p.1, SLE.randomRadius p)) (B.areaMarked r K) =
+                (SLE.normalization κ • SLE.weightedMarks κ r K).prod
+                  (MeasureTheory.Measure.map (Thesis.Radius.model X) μ)
+BubbleClock.finite_window {κ : ℝ} (B : SLE.Ordinary κ) (r : ℝ) {K : Set ℂ} (hK : MeasurableSet K)
+  (hu : K ⊆ Thesis.Geometry.upper) (hp : 0 < SLE.markMass κ r K) (hf : SLE.markMass κ r K < ⊤) :
+  MeasureTheory.IsProbabilityMeasure (B.randomMarked r K) ∧
+    ProbabilityTheory.IndepFun Prod.fst SLE.randomRadius (B.randomMarked r K) ∧
+      MeasureTheory.Measure.map SLE.randomRadius (B.randomMarked r K) = B.radiusLaw
+BubbleClock.product_law.{u_1} {κ : ℝ} (B : SLE.Ordinary κ) {Ω : Type u_1} [MeasurableSpace Ω]
+  {μ : MeasureTheory.Measure Ω} {X : ℕ → Ω → ℝ} (hc : Thesis.Radius.Clocks (√κ) μ X) (r : ℝ) {K : Set ℂ}
+  (hK : MeasurableSet K) (hu : K ⊆ Thesis.Geometry.upper) (hp : 0 < SLE.markMass κ r K) (hf : SLE.markMass κ r K < ⊤) :
+  MeasureTheory.IsProbabilityMeasure (B.randomMarked r K) ∧
+    MeasureTheory.Measure.map (fun p => (p.1, SLE.randomRadius p)) (B.randomMarked r K) =
+      (SLE.markLaw κ r K).prod (MeasureTheory.Measure.map (Thesis.Radius.model X) μ)
+BubbleClock.rate_conversion {κ : ℝ} (hk : 0 < κ) (n : ℕ) :
+  Thesis.Radius.rate (√κ) n = κ / 4 * ((↑n + 1) * (↑n + (8 / κ - 1)) / 2)
+Brackets.residual_zero {s : Finset ℝ} (hs : s.Nonempty) : Brackets.residual s 0 = 0
+Brackets.residual_sign {s : Finset ℝ} {x : ℝ} (hp : ∀ r ∈ s, 0 < r) (hx : 0 ≤ x) :
+  0 ≤ (-1) ^ s.card * Brackets.residual s x
+Brackets.mixture_sign {s : Finset ℝ} (hp : ∀ r ∈ s, 0 < r) (t : ℝ) (μ : MeasureTheory.Measure ℝ)
+  [MeasureTheory.IsFiniteMeasure μ] (hm : ∀ r ∈ s, MeasureTheory.Integrable (fun y => Real.exp (r * y)) μ) :
+  0 ≤
+    (-1) ^ s.card *
+      (∫ (y : ℝ), Brackets.clipped s (t - y) ∂μ -
+        ∑ r ∈ s, Brackets.weight s r * Real.exp (r * -t) * ∫ (y : ℝ), Real.exp (r * y) ∂μ)
+
+SHA-256
+805dd31c347e75ccb43859b949c06b50b8a5295a2105de162af49cea21ec911b  supplement/BubbleClock.lean
+3151843fcc9769c3036ae8372fd0c014f6747efd02dd8c56d25d05377fc58b06  supplement/Brackets.lean
+edd146914ffbbbb10f4718ac4637a622a83157d556afdcf4ccdcf8ad455ae0ae  scripts/check_supplement.py

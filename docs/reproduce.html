@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Verification · SLE bubbles in Lean</title><link rel="icon" href="icon.svg"><link rel="stylesheet" href="style.css"></head>
+<body id="top"><header><div class="wrap bar"><a class="brand" href="index.html">SLE bubbles <span>in Lean</span></a>
+<nav aria-label="Guide"><a href="index.html">Overview</a> <a href="theorems.html">Results</a> <a href="examples.html">Examples</a> <a href="imports.html">Imports</a> <a href="reproduce.html" aria-current="page">Verification</a></nav></div></header>
+<main class="wrap"><div class="eyebrow">05 / 05 · Verification</div><h1>Check the proofs</h1><p class="lead">Start with Lean 4.37.0, Git, a POSIX shell and Python 3.9 or later. The package pins all dependencies. Only the initial toolchain and dependency setup needs a download on a fresh machine.</p>
+<pre>lake exe cache get
+scripts/verify</pre>
+<p>The script builds with warnings as errors, checks revisions and transitive axioms, replays the local modules, checks the separate consumer and statement, and regenerates this guide. It writes fresh verification reports under <code>docs</code>.</p>
+<pre>PASS
+Lean (version 4.37.0, arm64-apple-darwin24.6.0, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
+Mathlib b19a33db3379b26e9dd8e640ee93c4f0548fca0a
+Checked 9 pinned Git revisions
+Replayed 40 local modules against their imports with leanchecker
+Audited 2355 named declarations including 1734 theorems and lemmas
+The inventory covers non-private, explicitly named declarations at the start of a line.
+Allowed axioms: propext, Classical.choice, Quot.sound
+
+PASS 5 downstream modules and 26 named declarations
+PASS separate Mathlib-only statement and project proof
+PASS 2 supplementary modules, 9 public theorems and 12 named declarations</pre>
+<h2>Read the evidence</h2>
+<ul><li><a href="Reproduction.txt">Fresh local rebuild</a>, <a href="Verification.txt">proof audit</a> and <a href="Statements.txt">printed definitions and theorem types</a></li>
+<li><a href="Clocks.md">Exponential clocks and signed estimates</a> · <a href="Supplement.txt">supplementary proof audit</a></li>
+<li><a href="Downstream.txt">Separate package</a> and <a href="Claim.txt">Mathlib-only statement with its linked proof</a></li>
+<li><a href="Comparison.txt">Original Stage 12 comparison</a> and <a href="thesis.sha256">frozen input hashes</a></li>
+<li><a href="External.txt">External chart comparison</a> and <a href="Inventory.txt">module inventory</a></li></ul>
+<p>Reproducing the two source comparisons requires the original inputs separately. See the <a href="../README.md">README</a>. Those inputs are unnecessary for checking the proofs.</p>
+<aside>These checks establish Lean proofs of the displayed statements. Matching the intended mathematical objects and evaluating novelty require independent review. See the <a href="Review.md">review sheet</a>.</aside>
+<div class="next"><a href="#top">Back to top ↑</a><a href="index.html">Overview →</a></div>
+</main><footer class="wrap"><span>MIT · 1.0.0</span><a href="../README.md">Project README</a></footer></body></html>

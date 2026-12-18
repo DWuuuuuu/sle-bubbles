@@ -1,0 +1,73 @@
+PASS local clean build of 42 Lean modules, plus the five-module example and two-module statement check
+SLE bubbles in Lean · 1.0.0 · 18 December 2026 · macOS arm64
+
+The starting checkout contained no project build products. It used the pinned
+toolchain and an existing dependency cache. The Lean files of the thesis
+checkout were not part of the build. Lake job counts include cached dependencies.
+
+./run lake --no-cache --wfail build SLE Tests BubbleClock Brackets
+
+✔ [6787/6818] Built SLE.Radius (3.7s)
+✔ [6793/6822] Built SLE.Curve.Core (4.3s)
+✔ [6800/6822] Built SLE.Measure (4.1s)
+✔ [7270/7343] Built SLE.Curve (2.4s)
+✔ [7271/7343] Built SLE.Chart (2.6s)
+✔ [7274/7343] Built SLE.Internal.ExitLaw (5.5s)
+✔ [7278/7343] Built SLE.Restriction (1.0s)
+✔ [7279/7343] Built SLE.Conditioning (1.3s)
+✔ [7280/7343] Built SLE.Transfer (1.4s)
+✔ [7290/7361] Built SLE.DomainRadius (1.8s)
+✔ [7294/7362] Built SLE.Pause (1.8s)
+✔ [7300/7373] Built SLE.MarkedProduct (1.2s)
+✔ [7310/7373] Built SLE.Alignment (1.8s)
+✔ [7312/7373] Built Tests.Paths (1.9s)
+✔ [7314/7373] Built Brackets (1.0s)
+✔ [7317/7373] Built SLE.Internal.AngleDiffusion (5.5s)
+✔ [7319/7373] Built SLE.Internal.CapacityTime (3.1s)
+✔ [7321/7373] Built SLE.Internal.ConformalGeometry (3.7s)
+✔ [7323/7373] Built SLE.OrderedRadius (1.8s)
+✔ [7325/7373] Built SLE.Internal.LoewnerFlow (8.6s)
+✔ [7327/7373] Built SLE.Internal.SimpleTrace (7.1s)
+✔ [7329/7373] Built SLE.Internal.Transience (3.5s)
+✔ [7331/7373] Built SLE.Internal.Endpoint (5.4s)
+✔ [7333/7373] Built SLE.Endpoint (1.3s)
+✔ [7335/7373] Built SLE.Internal.BoundaryHitting (3.4s)
+✔ [7337/7373] Built SLE.Internal.Tightness (4.2s)
+✔ [7339/7373] Built SLE.Internal.Construction (5.1s)
+✔ [7341/7373] Built SLE.Internal.Enclosure (3.5s)
+✔ [7343/7373] Built SLE.Bubble (1.9s)
+✔ [7345/7373] Built SLE.Mark (1.6s)
+✔ [7347/7373] Built SLE.Cutoff (1.7s)
+✔ [7349/7373] Built SLE.RadiusTransport (2.7s)
+✔ [7351/7373] Built Tests.Bubble (3.4s)
+✔ [7353/7373] Built Tests.Endpoint (3.5s)
+✔ [7355/7373] Built SLE.MovingMark (1.5s)
+✔ [7357/7373] Built Tests.MovingMark (1.3s)
+✔ [7359/7373] Built SLE.RandomMark (1.8s)
+✔ [7361/7373] Built SLE.RandomMarkGeometry (1.3s)
+✔ [7363/7373] Built SLE (1.6s)
+✔ [7366/7373] Built Tests.RandomMark (1.8s)
+✔ [7368/7373] Built BubbleClock (1.8s)
+✔ [7371/7373] Built Tests (1.8s)
+Build completed successfully (7373 jobs).
+
+The following output covers the subsequent build check, dependency and
+axiom audits, consumer and statement jobs, and kernel replay against imports.
+
+Build completed successfully (7373 jobs).
+Lean (version 4.37.0, arm64-apple-darwin24.6.0, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
+Checked 9 dependency revisions. Auditing 2355 names.
+Passed the axiom check. Replaying 40 local modules.
+PASS
+Lean (version 4.37.0, arm64-apple-darwin24.6.0, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
+Mathlib b19a33db3379b26e9dd8e640ee93c4f0548fca0a
+Checked 9 pinned Git revisions
+Replayed 40 local modules against their imports with leanchecker
+Audited 2355 named declarations including 1734 theorems and lemmas
+Consumer build passed
+PASS 5 downstream modules and 26 named declarations
+PASS separate Mathlib-only statement and project proof
+PASS 2 supplementary modules, 9 public theorems and 12 named declarations
+
+See Verification.txt, Downstream.txt, Claim.txt and Supplement.txt for the audit records.
+The full local verification sequence, including the offline guide check, is in scripts/verify.

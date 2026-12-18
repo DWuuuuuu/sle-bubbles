@@ -1,0 +1,55 @@
+34 library modules, 6 test modules, 5 consumer modules, 2 review modules and 2 supplements.
+Local source imports only. Closure counts include the module itself.
+Checked that no internal module is reachable from the following modules:
+Curve.Core Curve Pause Alignment Radius Chart DomainRadius Measure Restriction Transfer Conditioning MarkedProduct Profile.Polygon Challenge Solution Brackets
+
+module | lines | closure | direct local imports
+SLE | 6 | 34 | SLE.Alignment, SLE.Transfer, SLE.Chart, SLE.Cutoff, SLE.RandomMarkGeometry
+Tests | 3 | 39 | Tests.Endpoint, Tests.RandomMark
+SLE.Alignment | 110 | 4 | SLE.Pause
+SLE.Bubble | 156 | 18 | SLE.Endpoint, SLE.Radius, SLE.Internal.Enclosure
+SLE.Chart | 108 | 2 | SLE.Radius
+SLE.Conditioning | 29 | 1 | Mathlib only
+SLE.Curve.Core | 146 | 1 | Mathlib only
+SLE.Curve | 92 | 2 | SLE.Curve.Core
+SLE.Cutoff | 164 | 20 | SLE.Bubble, SLE.Restriction
+SLE.DomainRadius | 127 | 2 | SLE.Radius
+SLE.Endpoint | 100 | 12 | SLE.Measure, SLE.Curve, SLE.Internal.Endpoint
+SLE.Internal.AngleDiffusion | 2158 | 2 | SLE.Internal.ExitLaw
+SLE.Internal.BoundaryHitting | 1794 | 10 | SLE.Internal.Endpoint
+SLE.Internal.CapacityTime | 1865 | 3 | SLE.Internal.AngleDiffusion
+SLE.Internal.ConformalGeometry | 1745 | 4 | SLE.Internal.CapacityTime
+SLE.Internal.Construction | 2528 | 12 | SLE.Internal.Tightness
+SLE.Internal.Enclosure | 1519 | 13 | SLE.Internal.Construction
+SLE.Internal.Endpoint | 3139 | 9 | SLE.Curve.Core, SLE.Internal.Transience
+SLE.Internal.ExitLaw | 1120 | 1 | Mathlib only
+SLE.Internal.LoewnerFlow | 2433 | 5 | SLE.Internal.ConformalGeometry
+SLE.Internal.SimpleTrace | 4007 | 6 | SLE.Internal.LoewnerFlow
+SLE.Internal.Tightness | 2250 | 11 | SLE.Internal.BoundaryHitting
+SLE.Internal.Transience | 1706 | 7 | SLE.Internal.SimpleTrace
+SLE.Mark | 86 | 20 | SLE.Bubble, SLE.Conditioning
+SLE.MarkedProduct | 83 | 2 | SLE.Conditioning
+SLE.Measure | 169 | 1 | Mathlib only
+SLE.MovingMark | 204 | 24 | SLE.RadiusTransport
+SLE.OrderedRadius | 156 | 9 | SLE.DomainRadius, SLE.Curve, SLE.Internal.ConformalGeometry
+SLE.Pause | 62 | 3 | SLE.Curve
+SLE.Radius | 47 | 1 | Mathlib only
+SLE.RadiusTransport | 156 | 23 | SLE.OrderedRadius, SLE.Mark
+SLE.RandomMark | 338 | 26 | SLE.MarkedProduct, SLE.MovingMark
+SLE.RandomMarkGeometry | 110 | 27 | SLE.RandomMark
+SLE.Restriction | 46 | 2 | SLE.Measure
+SLE.Transfer | 38 | 4 | SLE.Curve, SLE.Measure
+Tests.Bubble | 108 | 21 | SLE.Mark
+Tests.Endpoint | 111 | 28 | SLE.Cutoff, SLE.OrderedRadius, SLE.Alignment, SLE.Chart, Tests.Paths
+Tests.MovingMark | 77 | 26 | SLE.MovingMark, Tests.Bubble
+Tests.Paths | 91 | 6 | SLE.Transfer, SLE.Radius
+Tests.RandomMark | 96 | 30 | SLE.RandomMarkGeometry, Tests.MovingMark
+Profile | 29 | 19 | SLE.Bubble
+Profile.Checks | 44 | 21 | SLE.Mark
+Profile.Moving | 48 | 25 | SLE.MovingMark
+Profile.Polygon | 157 | 6 | SLE.Transfer, SLE.Pause
+Profile.Random | 55 | 27 | SLE.RandomMark
+Challenge | 29 | 1 | Mathlib only
+Solution | 34 | 4 | Challenge, SLE.MarkedProduct
+BubbleClock | 108 | 28 | SLE.RandomMarkGeometry
+Brackets | 140 | 1 | Mathlib only

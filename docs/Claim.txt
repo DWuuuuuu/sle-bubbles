@@ -1,0 +1,16 @@
+PASS separate Mathlib-only statement and project proof
+Abstract marked-product result. The SLE application is checked separately.
+Challenge size: 29 lines, 1241 bytes
+Mathlib.Probability.ConditionalProbability
+Mathlib.Probability.Independence.Basic
+Mathlib.MeasureTheory.Measure.WithDensity
+
+'MarkReview.Claim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkReview.solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Challenge
+replaying Solution
+
+SHA-256
+76c5f22fa176c96e700eb247440f0a3c739ca821d1f47286c40193a33d57992f  review/Challenge.lean
+96ea46c6d411cabcda05f827fbf32b963ef9a4f9ca382b031713da88e195a073  review/Solution.lean
+dccc06446408683548d60e5166330f2f7dc019775056a444b31481a7e2e3ebe4  scripts/check_claim.py

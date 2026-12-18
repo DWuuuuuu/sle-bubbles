@@ -1,0 +1,12 @@
+#!/bin/sh
+# Use the optional project-local distribution or the toolchain selected by elan.
+set -eu
+cd "$(dirname "$0")"
+for compiler in "$PWD"/.local/lean-*/bin; do
+  if [ -x "$compiler/lean" ]; then
+    export PATH="$compiler:$PATH"
+    break
+  fi
+done
+export LEAN_NUM_THREADS="${LEAN_NUM_THREADS:-4}"
+exec "$@"

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Examples · SLE bubbles in Lean</title><link rel="icon" href="icon.svg"><link rel="stylesheet" href="style.css"></head>
+<body id="top"><header><div class="wrap bar"><a class="brand" href="index.html">SLE bubbles <span>in Lean</span></a>
+<nav aria-label="Guide"><a href="index.html">Overview</a> <a href="theorems.html">Results</a> <a href="examples.html" aria-current="page">Examples</a> <a href="imports.html">Imports</a> <a href="reproduce.html">Verification</a></nav></div></header>
+<main class="wrap"><div class="eyebrow">03 / 05 · Examples</div><h1>A first calculation</h1>
+<p class="lead">At κ = 8/3 the exponent is 2 and the mass constant is 1/4. For q = r + iy the kernel is 1/y, so the enclosure mass is 1/(4y²).</p>
+<div class="math">y = 2 &nbsp; ⇒ &nbsp; mᵣ(E(r + 2i)) = 1/16</div>
+<p>The <a href="../examples/consumer/Profile.lean">vertical profile</a> proves this for all real roots and positive heights with one import. To build only that example after installing the dependencies, run</p>
+<pre>./run lake -d examples/consumer --no-cache --wfail build Profile</pre>
+<p>To explore the law in the editor, open a Lean file in the project and use</p>
+<pre>import SLE.RandomMarkGeometry
+open SLE
+
+#check exists_ordinary
+#check Ordinary.enclosure_mass
+#check Ordinary.normalizedRadius_law
+#check random_mark
+#check Ordinary.interiorRatio_indep</pre>
+<section><h2>Why order and pauses matter</h2>
+<p>Traverse the triangle 0 → 1 → i → 0. Reversing it preserves the endpoints and trace but separates the two ordered curves by at least 1/2. Inserting a final pause leaves the ordered curve unchanged even though one homeomorphism cannot produce the paused representative.</p>
+<p>Dilate the paused triangle by 1 + 1/(n + 1). Its distance from the original in the timed sup norm stays at least one. Its point masses converge on the ordered space, and the integrals of bounded continuous clock-invariant tests converge. The <a href="../examples/consumer/Profile/Polygon.lean">polygon example</a> uses only the geometry and weak-convergence layers.</p></section>
+<section><h2>Other checks to try</h2><ul>
+<li><a href="../supplement/BubbleClock.lean">Finite weighted windows</a> and <a href="../supplement/Brackets.lean">a sign inequality</a>. Import these as BubbleClock and Brackets.</li>
+<li><a href="../Tests/Endpoint.lean">Endpoint tests</a> · A sequence of simple arcs avoiding i converges to an inadmissible trace. At κ = 2, doubling the diameter threshold divides the mass by eight.</li>
+<li><a href="../Tests/Bubble.lean">Moments</a> · Both zero powers give one. At κ = 2 and α = 3γ/2 the quarter moment is 1/2.</li>
+<li><a href="../examples/consumer/Profile/Moving.lean">Moving a mark</a> · Convert a normalized threshold back to a physical radius.</li>
+<li><a href="../examples/consumer/Profile/Random.lean">A random threshold</a> · Factor a joint event involving the mark and its radius.</li>
+<li><a href="../Tests/RandomMark.lean">Windows</a> · Verify a disk and a subdisk, then see why a singleton cannot define this probability.</li>
+</ul></section>
+
+<div class="next"><a href="#top">Back to top ↑</a><a href="imports.html">Imports →</a></div>
+</main><footer class="wrap"><span>MIT · 1.0.0</span><a href="../README.md">Project README</a></footer></body></html>

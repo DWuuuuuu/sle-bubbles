@@ -1,0 +1,50 @@
+PASS 5 downstream modules and 26 named declarations
+Local path dependency on the library with a separate manifest and shared package cache.
+The job checks toolchain and dependency pins, builds and tests all example modules.
+
+./run lake -d examples/consumer --no-cache --wfail build Profile Profile.Checks Profile.Moving Profile.Polygon Profile.Random
+./run lake -d examples/consumer env leanchecker --verbose Profile
+
+replaying Profile
+replaying Profile.Checks
+replaying Profile.Moving
+replaying Profile.Polygon
+replaying Profile.Random
+
+'Profile.vertical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Profile.normalized_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Profile.common_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Profile.observable_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Profile.common_cdf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Profile.original_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Profile.Polygon.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Profile.Polygon.second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Profile.Polygon.x' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Profile.Polygon.y' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Profile.Polygon.triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Profile.Polygon.vertices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Profile.Polygon.reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Profile.Polygon.same_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Profile.Polygon.same_ends' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Profile.Polygon.reverse_separated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Profile.Polygon.pause' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Profile.Polygon.paused' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Profile.Polygon.no_single_clock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Profile.Polygon.point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Profile.Polygon.approximant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Profile.Polygon.weak_triangles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Profile.Polygon.triangle_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Profile.Polygon.timed_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Profile.selected_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Profile.joint_cdf' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+SHA-256
+5fe7bc83319a22c5d0604b1015f832c62405b9e0cf1251d4deed31ca503238e0  examples/consumer/Profile.lean
+829b8408bbbe9944fc4c7c59f9dc12b1daf8b4927667b5f801c514105d8d7e3f  examples/consumer/Profile/Checks.lean
+51fe947f350c0bd5af074f6ee413bb1d8cfe320280d588794ea69f5a465dd092  examples/consumer/Profile/Moving.lean
+6eed14dfa39d27464585be4616d8b93735e6de7c32743483e2d7cecd6d026d76  examples/consumer/Profile/Polygon.lean
+59adb5873722177bf762bcc7c79f3f7647d92fa37f28a6216733992922cc98d6  examples/consumer/Profile/Random.lean
+188c2744005569bc34d7717fe7da881f470b8a1ecdaec20f7546343df3b41749  examples/consumer/lake-manifest.json
+4152a3c05317a670d4ec398664ed5ff25caf6edc3d9ba1746419a9150dca49f6  examples/consumer/lakefile.toml
+32041a819f6cae66777e74d0192fe085aca70cf6933c88130ce8a5a15166341e  examples/consumer/lean-toolchain
+3fd3f3d745653c6b7956a6581708a12543c6d4b22f849308ff7a82553e44dfe2  scripts/check_consumer.py

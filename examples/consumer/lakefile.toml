@@ -1,0 +1,10 @@
+name = "BubbleConsumer"
+defaultTargets = ["Profile"]
+packagesDir = "../../.lake/packages"
+
+[[require]]
+name = "SLEBubbles"
+path = "../.."
+
+[[lean_lib]]
+name = "Profile"

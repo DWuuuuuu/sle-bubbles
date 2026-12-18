@@ -1,0 +1,21 @@
+PASS
+https://github.com/leobon12/lean-formalizations/blob/7a6e17afaabfc0d2c2a44ae4d507ce009b0117e3/InteractingSLE/Frozen/Spec/IsConformalRadius.lean
+Git blob 7a0bf58158ba0a88bd5a1bc866b74dd73e39900b
+Checked the original definition under the local toolchain with SLE.Chart in scope.
+No other part of the external project was imported or tested.
+SLE/Chart.lean SHA-256 ebf726e2599557c3432df9f43c6327220203b0536a7a03a4debfbd2aed8511fb
+open SLE Set Metric
+theorem external_radius {D : Set ℂ} {z : ℂ} {r : ℝ}
+    (h : InteractingSLE.IsConformalRadius D z r) : extremalRadius D z = r := by
+  obtain ⟨φ,hφ,hb,hz,rfl⟩ := h
+  exact radius_of_bijOn hφ hb hz
+
+theorem external_iff {D : Set ℂ} {z : ℂ} {r : ℝ}
+    (h : ∃ u : ℂ → ℂ, DifferentiableOn ℂ u (ball 0 1) ∧ BijOn u (ball 0 1) D ∧ u 0 = z) :
+    InteractingSLE.IsConformalRadius D z r ↔ extremalRadius D z = r :=
+  radius_chart_iff h
+
+#print axioms external_radius
+#print axioms external_iff
+'external_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'external_iff' depends on axioms: [propext, Classical.choice, Quot.sound]

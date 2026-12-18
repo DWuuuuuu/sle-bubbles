@@ -1,0 +1,238 @@
+PASS
+Lean (version 4.37.0, arm64-apple-darwin24.6.0, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
+Mathlib b19a33db3379b26e9dd8e640ee93c4f0548fca0a
+Checked 9 pinned Git revisions
+Replayed 40 local modules against their imports with leanchecker
+Audited 2355 named declarations including 1734 theorems and lemmas
+The inventory covers non-private, explicitly named declarations at the start of a line.
+Allowed axioms: propext, Classical.choice, Quot.sound
+This checks proofs relative to statements. It does not assess mathematical novelty.
+
+Replay
+replaying SLE
+replaying SLE.Alignment
+replaying SLE.Bubble
+replaying SLE.Chart
+replaying SLE.Conditioning
+replaying SLE.Curve
+replaying SLE.Curve.Core
+replaying SLE.Cutoff
+replaying SLE.DomainRadius
+replaying SLE.Endpoint
+replaying SLE.Internal.AngleDiffusion
+replaying SLE.Internal.BoundaryHitting
+replaying SLE.Internal.CapacityTime
+replaying SLE.Internal.ConformalGeometry
+replaying SLE.Internal.Construction
+replaying SLE.Internal.Enclosure
+replaying SLE.Internal.Endpoint
+replaying SLE.Internal.ExitLaw
+replaying SLE.Internal.LoewnerFlow
+replaying SLE.Internal.SimpleTrace
+replaying SLE.Internal.Tightness
+replaying SLE.Internal.Transience
+replaying SLE.Mark
+replaying SLE.MarkedProduct
+replaying SLE.Measure
+replaying SLE.MovingMark
+replaying SLE.OrderedRadius
+replaying SLE.Pause
+replaying SLE.Radius
+replaying SLE.RadiusTransport
+replaying SLE.RandomMark
+replaying SLE.RandomMarkGeometry
+replaying SLE.Restriction
+replaying SLE.Transfer
+replaying Tests
+replaying Tests.Bubble
+replaying Tests.Endpoint
+replaying Tests.MovingMark
+replaying Tests.Paths
+replaying Tests.RandomMark
+
+Selected transitive axiom reports
+'SLE.noPause_of_simple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SLE.same_curve_iff_clock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SLE.exists_ordinary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SLE.Ordinary.law_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SLE.Ordinary.weakEndpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SLE.Ordinary.invariant_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SLE.Ordinary.infinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SLE.Ordinary.finite_diameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SLE.Ordinary.mass_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SLE.Ordinary.moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SLE.Ordinary.enclosure_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SLE.Ordinary.enclosure_probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SLE.Ordinary.integrate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SLE.holomorphic_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SLE.radius_of_bijOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SLE.radius_chart_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SLE.diameter_degreeOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SLE.extent_degreeOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SLE.Ordinary.gauge_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SLE.Ordinary.gauge_no_atoms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SLE.Ordinary.gauge_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SLE.Ordinary.gauge_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SLE.Ordinary.diameter_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SLE.Ordinary.diameter_no_atoms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SLE.Ordinary.arc_extent_le_diameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SLE.Ordinary.diameter_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SLE.radius_component' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SLE.radius_map_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SLE.extremalRadius_lsc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SLE.test_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Thesis.Bridge.avoids' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Thesis.Bridge.regular_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Thesis.Bridge.canonical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Thesis.Bridge.proposition_1_1_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Thesis.Bridge.unique_ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Thesis.Enclosure.clear_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Thesis.Enclosure.covariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Thesis.Enclosure.shifted_inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Thesis.Enclosure.lemma_4_3_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SLE.Ordinary.marked_translate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SLE.Ordinary.marked_pin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SLE.map_restrict_prod_of_cond' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SLE.map_snd_restrict_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SLE.map_cond_univ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SLE.cond_prod_univ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SLE.RelativeTest.integral_tendsto_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SLE.RelativeTest.integral_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SLE.pinPoint_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SLE.pinPoint_deriv_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SLE.normalizedRadius_forget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SLE.normalizedRadius_pin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SLE.enclosed_component' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SLE.normalizedRadius_enclosed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SLE.Ordinary.conditioned_forget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SLE.Ordinary.geometric_lift_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SLE.Ordinary.normalizedRadius_pin_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SLE.Ordinary.radius_distribution_probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SLE.Ordinary.normalizedRadius_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SLE.Ordinary.radius_at_two_marks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SLE.Ordinary.normalizedRadius_law_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SLE.Ordinary.normalizedRadius_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SLE.Ordinary.marked_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SLE.moving_mark' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SLE.curveTrace_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SLE.markedComponent_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SLE.normalizedRadius_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SLE.normalizedRadius_joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SLE.normalizedRadius_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SLE.upper_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SLE.normalizedRadius_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SLE.approximate_clock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SLE.reparametrize_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SLE.radius_of_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SLE.twist_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SLE.twist_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SLE.twist_component_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SLE.twist_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SLE.plus_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SLE.enclosedPairs_meas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SLE.randomRadius_meas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SLE.markWeight_meas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SLE.markWeight_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SLE.markMass_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SLE.markMass_lt_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SLE.markLaw_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SLE.markLaw_probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SLE.Ordinary.radiusLaw_probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SLE.Ordinary.normalization_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SLE.Ordinary.areaMarked_curve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SLE.Ordinary.areaMarked_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SLE.Ordinary.areaMarked_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SLE.Ordinary.areaMarked_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SLE.Ordinary.randomMarked_probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SLE.Ordinary.randomMarked_curve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SLE.Ordinary.randomMarked_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SLE.Ordinary.randomMarked_mark' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SLE.Ordinary.randomMarked_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SLE.Ordinary.randomMarked_indep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SLE.Ordinary.randomMarked_mark_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SLE.Ordinary.randomMarked_mark_pos_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SLE.Ordinary.randomMarked_radius_cond' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SLE.Ordinary.randomMarked_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SLE.Ordinary.randomMarked_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SLE.Ordinary.randomMarked_no_mark_atoms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SLE.Ordinary.randomMarked_radius_nonconstant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SLE.random_mark' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SLE.Ordinary.randomMarkedLift_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SLE.Ordinary.randomMarkedLift_probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SLE.Ordinary.randomMarkedLift_geometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SLE.Ordinary.interiorRatio_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SLE.Ordinary.interiorRatio_aemeasurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SLE.Ordinary.interiorRatio_indep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SLE.tendsto_restrict_of_null_frontier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndpointChecks.clock_on_simple_roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndpointChecks.admissible_simple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndpointChecks.arch_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndpointChecks.arch_not_represented' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndpointChecks.boundary_matters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndpointChecks.twice_diameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndpointChecks.chart_without_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingChecks.mark_on_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingChecks.boundary_only' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingChecks.vertical_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingChecks.off_axis_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingChecks.pole_exception' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingChecks.quarter_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingChecks.both_poles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PathChecks.same_curve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PathChecks.midpoint_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PathChecks.reverse_separated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandomChecks.disk_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandomChecks.disk_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandomChecks.subdisk_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandomChecks.off_axis_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandomChecks.singleton_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandomChecks.both_poles' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+SHA-256
+76903a89291981cd7b64145fda187e97981c626b3f60dc2c6af184eb595372d5  SLE.lean
+eb98222f410198cfd5926fd8224545cf1378dd3b8f4da7ba3e5d7db2379121de  Tests.lean
+aa3078d027341ca916fbacae91a1711fd45497d1e588745e0b9e337f0042e12e  SLE/Alignment.lean
+3658fe96796ca2798e814e0c2e29e63003c4044ab651c2e3e98546618418867f  SLE/Bubble.lean
+ebf726e2599557c3432df9f43c6327220203b0536a7a03a4debfbd2aed8511fb  SLE/Chart.lean
+094fb7f5660a77dd099f5a72a984cf17d70992983cffb0fed7c3faa6cdecb016  SLE/Conditioning.lean
+45f6f16632c4e00ee8a600e1ffc3568961ce13d769279802a7af2ae566fab28d  SLE/Curve/Core.lean
+abaf49ae4801f01cedf05b6e77820103ec0b63dcf84bd016f297671336508d80  SLE/Curve.lean
+396cf366bbdeb9e18061f6b995c2de6755e0fce388778de3b991160fb97dc043  SLE/Cutoff.lean
+bd750a5ebc74c565723791f9ff23da3a59c2e2aa9a06d74e06485cd36ede70b6  SLE/DomainRadius.lean
+58cde50d9bdddc8ad31ee2e19ec4e48e2224acc31b7d93d3775e1a7bc4817fbc  SLE/Endpoint.lean
+c9bb63ea144a649b55e40d762cd3785c39a5eb7e6d85170e5f7498f293b7d4e2  SLE/Internal/AngleDiffusion.lean
+a134f5ca7af904a48b78e62412fbace6c08ce2e26adc68fd6d557faf4b043020  SLE/Internal/BoundaryHitting.lean
+86c1618088c1a82f96066c1f18061b1b8d5eacbc4ea02b275b77ee367d318407  SLE/Internal/CapacityTime.lean
+03d6a85b8f5afa21372c24d79d4afe1e5731e6a1f3df556f6770f0262422a7d3  SLE/Internal/ConformalGeometry.lean
+4598a0052de9b25e043b12e540cf6641a259990b9d1256943f5aea91d070c850  SLE/Internal/Construction.lean
+f316ced680dc0bc0f108bd888c9592484295c883053b9fa9af18f0d8c0aa50ee  SLE/Internal/Enclosure.lean
+ed311d36c2b6987fa86af645ad8e5f71a8e86f7b294f20a5d41e3c6cfb4457a8  SLE/Internal/Endpoint.lean
+817445a35db5f07f10fc021bc4f9631dc3170e1b35726b3be4fc77a965de0922  SLE/Internal/ExitLaw.lean
+c77e956791c26c5e52e6a255d78f62901d3e73a91c589d44ea20d6cb3c375eaa  SLE/Internal/LoewnerFlow.lean
+1669171766c6d4fb4147a01fbbd0df3f18e045e8873a8fc3cf907a1b52d6a67d  SLE/Internal/SimpleTrace.lean
+48949b96bae6001909cbb667b82a0e53c77d91dfc60a77a34e8823a63235651c  SLE/Internal/Tightness.lean
+adb4e073ab5ac4cccde30deb8357028b9538f66083a47023e46b0cd7d6838fb3  SLE/Internal/Transience.lean
+df89d9a37baa3ac4bb72222b2cc63141f22948afdc45a1ae590a8d80fafd3cb1  SLE/Mark.lean
+e6db65c7fe974134dd7ce77dc036c04a06c29e99fbce06d64a87d94d44f72250  SLE/MarkedProduct.lean
+d9c456e8589c5fce458acd113b1145cccf6959848f88c7c0d0e3176a8d6662a0  SLE/Measure.lean
+f52b2e6ccb78804e27e8999221ff9434bc12c8bb1a9518ca7aa9c6e8ff14e8a7  SLE/MovingMark.lean
+1a5ffcc4cd85299eab65477a16669ea886b559957f6f927383ae4595a1ad2203  SLE/OrderedRadius.lean
+c30af22dda8f72cdb28e99ade1952c0991fb7a5777fe6178a04ac2d76e2a61d1  SLE/Pause.lean
+40c3ebfbd028c2029db92ce2611befa14eabe0bf9d388e48cbca48b9ce6a8709  SLE/Radius.lean
+af3a94d206f4c32473b296c153020bb472ed55b06d75a0f158388d0ad72c89db  SLE/RadiusTransport.lean
+cbc8fd305d46edf66a87f490252d5862896ca6f3a4732a28e597675d52f079ca  SLE/RandomMark.lean
+7702a3c541228385e0098231352714777803efca01f0ab47595177ba49a8248c  SLE/RandomMarkGeometry.lean
+237c2feda5f0c16673aaa050cf561e9deb2420f288d0a410d03c4957d8cbe178  SLE/Restriction.lean
+2e11d4c6fffbe662ddb628e5cb3b850b76d08a74b332bd6570bb9bd8059dfca5  SLE/Transfer.lean
+ce6e3988e3b7e128f530bf6d203a95bf96fcd849ae0a0818a7830d5e036ed026  Tests/Bubble.lean
+4ff5896074f20a505d035768c66d00dce572064551e373668d0b78676e171997  Tests/Endpoint.lean
+c103f75bb724b15324b35880a22a94a819aa0913f5d930cb1e27eb119707c4c4  Tests/MovingMark.lean
+54172914c102ac78f3d8dbe0f147f1276a1f3aaa6b894869c7a51d90d623c90a  Tests/Paths.lean
+efdcd4eede975a4cdf947b24e73eea7ed4dc7d0bd535c496db83f50ef3a23d7c  Tests/RandomMark.lean
+32041a819f6cae66777e74d0192fe085aca70cf6933c88130ce8a5a15166341e  lean-toolchain
+62e2680a7df9f79bf820da7c82b8765094687fd03054ad0a421f353b3c8fd728  lakefile.toml
+1d56cf58156ec71c268a8cc6bedd7f74db81a0a749d9a087a402246192cf4e17  lake-manifest.json
+8963d99f99aab34561962fed556de0f07e9581d7b6d2dc9dd85563cb1db85414  run
+21d601b5a0ece15fe3468cf906a20a9c232a0e68c89d29a129bb5e43e61566fb  scripts/audit.py
+e948df4d3362c5c272592e743a44cc9b7032731e82780baddab8c1d0846a0dc5  scripts/verify
+a2d5fb04faea6bf57425b8673978427425c514f28593c824c9f5bd684779327c  docs/thesis.sha256

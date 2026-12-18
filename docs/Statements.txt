@@ -1,0 +1,669 @@
+@[reducible] def Thesis.Rooted.Clock : Type :=
+{ σ // σ 0 = 0 ∧ σ 1 = 1 }
+def Thesis.Rooted.frechet : Thesis.Rooted.Plane → Thesis.Rooted.Plane → ℝ :=
+fun p q => ⨅ σ, Thesis.Rooted.align p q σ
+@[reducible] def Thesis.Rooted.Curve : Type :=
+UniformSpace.Completion Thesis.Rooted.Route
+def Thesis.Rooted.quotientPath : Thesis.Rooted.Plane → Thesis.Rooted.Curve :=
+fun p => ↑{ path := p }
+@[reducible] def Thesis.Rooted.Arc : Type :=
+{ p // (p 0).im = 0 ∧ p 1 = 0 ∧ ∀ (t : Thesis.Rooted.Time), 0 ≤ (p t).im ∧ p t ≠ Complex.I }
+@[reducible] def Thesis.Rooted.Root : Type :=
+{ p // ↑p 0 = 0 }
+def Thesis.Rooted.SimpleArc : Thesis.Rooted.Arc → Prop :=
+fun p => Set.InjOn (⇑↑p) (Set.Iio 1)
+def Thesis.Rooted.SimpleRoot : Thesis.Rooted.Root → Prop :=
+fun p => Thesis.Rooted.SimpleArc ↑p
+structure Thesis.Rooted.PlanarChord.{u_1} {Ω : Type u_1} [MeasurableSpace Ω] (P : MeasureTheory.Measure Ω)
+  (B : NNReal → Ω → ℝ) (g r : ℝ) (p : Ω → Thesis.Rooted.Arc) : Prop
+number of parameters: 7
+fields:
+  Thesis.Rooted.PlanarChord.measurable : Measurable p
+  Thesis.Rooted.PlanarChord.start : ∀ (w : Ω), ↑(p w) 0 = ↑r
+  Thesis.Rooted.PlanarChord.simple : ∀ (w : Ω), Function.Injective ⇑↑(p w)
+  Thesis.Rooted.PlanarChord.formula : ∀ᵐ (w : Ω) ∂P,
+      ∀ (t : Thesis.Rooted.Time),
+        ↑(p w) t = Thesis.Geometry.original (Thesis.TraceFlow.chord (Thesis.LoewnerFlow.drive B g w) r t)
+  Thesis.Rooted.PlanarChord.closed : Thesis.Transience.ChordSample P B g r (Thesis.Rooted.closedArc ∘ p)
+constructor:
+  Thesis.Rooted.PlanarChord.mk.{u_1} {Ω : Type u_1} [MeasurableSpace Ω] {P : MeasureTheory.Measure Ω}
+    {B : NNReal → Ω → ℝ} {g r : ℝ} {p : Ω → Thesis.Rooted.Arc} (measurable : Measurable p)
+    (start : ∀ (w : Ω), ↑(p w) 0 = ↑r) (simple : ∀ (w : Ω), Function.Injective ⇑↑(p w))
+    (formula :
+      ∀ᵐ (w : Ω) ∂P,
+        ∀ (t : Thesis.Rooted.Time),
+          ↑(p w) t = Thesis.Geometry.original (Thesis.TraceFlow.chord (Thesis.LoewnerFlow.drive B g w) r t))
+    (closed : Thesis.Transience.ChordSample P B g r (Thesis.Rooted.closedArc ∘ p)) : Thesis.Rooted.PlanarChord P B g r p
+def Thesis.Rooted.PlanarChords.{u_1} : {Ω : Type u_1} →
+  [inst : MeasurableSpace Ω] → MeasureTheory.Measure Ω → (NNReal → Ω → ℝ) → ℝ → (ℝ → Ω → Thesis.Rooted.Arc) → Prop :=
+fun {Ω} [MeasurableSpace Ω] P B g p => ∀ r ∈ Set.Ioc 0 1, Thesis.Rooted.PlanarChord P B g r (p r)
+structure Thesis.Rooted.Bubble.{u_1} {Ω : Type u_1} [MeasurableSpace Ω] (g : ℝ) (P : MeasureTheory.Measure Ω)
+  (p : ℝ → Ω → Thesis.Rooted.Arc) (ν : MeasureTheory.Measure Thesis.Rooted.Root) : Prop
+number of parameters: 6
+fields:
+  Thesis.Rooted.Bubble.sigma : MeasureTheory.SigmaFinite ν
+  Thesis.Rooted.Bubble.simple : ∀ᵐ (q : Thesis.Rooted.Root) ∂ν, Thesis.Rooted.SimpleRoot q
+  Thesis.Rooted.Bubble.limit : ∀ (s : ℝ),
+      0 < s →
+        MeasureTheory.IsFiniteMeasure (ν.restrict (Thesis.Rooted.above s)) ∧
+          Thesis.Rooted.AtCut g P p s (ν.restrict (Thesis.Rooted.above s))
+constructor:
+  Thesis.Rooted.Bubble.mk.{u_1} {Ω : Type u_1} [MeasurableSpace Ω] {g : ℝ} {P : MeasureTheory.Measure Ω}
+    {p : ℝ → Ω → Thesis.Rooted.Arc} {ν : MeasureTheory.Measure Thesis.Rooted.Root} (sigma : MeasureTheory.SigmaFinite ν)
+    (simple : ∀ᵐ (q : Thesis.Rooted.Root) ∂ν, Thesis.Rooted.SimpleRoot q)
+    (limit :
+      ∀ (s : ℝ),
+        0 < s →
+          MeasureTheory.IsFiniteMeasure (ν.restrict (Thesis.Rooted.above s)) ∧
+            Thesis.Rooted.AtCut g P p s (ν.restrict (Thesis.Rooted.above s))) :
+    Thesis.Rooted.Bubble g P p ν
+def Thesis.Rooted.ordered : MeasureTheory.Measure Thesis.Rooted.Root → MeasureTheory.Measure Thesis.Rooted.Curve :=
+fun ν => MeasureTheory.Measure.map Thesis.Rooted.forgetSpeed ν
+def Thesis.Rooted.experiments.{u_1} : {Ω : Type u_1} →
+  [inst : MeasurableSpace Ω] →
+    ℝ →
+      (P : MeasureTheory.Measure Ω) →
+        [MeasureTheory.IsFiniteMeasure P] →
+          (ℝ → Ω → Thesis.Rooted.Arc) → ℝ → ℝ → MeasureTheory.FiniteMeasure Thesis.Rooted.Curve :=
+fun {Ω} [MeasurableSpace Ω] g P [MeasureTheory.IsFiniteMeasure P] p s r =>
+  ⟨ENNReal.ofReal (r ^ (-Thesis.Radius.shape g)) •
+      (MeasureTheory.Measure.map (Thesis.Rooted.observation (p r)) P).restrict (Thesis.Rooted.regionAbove s),
+    ⋯⟩
+def Thesis.Rooted.WeakEndpoint.{u_1} : {Ω : Type u_1} →
+  [inst : MeasurableSpace Ω] →
+    ℝ →
+      (P : MeasureTheory.Measure Ω) →
+        [MeasureTheory.IsFiniteMeasure P] →
+          (ℝ → Ω → Thesis.Rooted.Arc) → MeasureTheory.Measure Thesis.Rooted.Curve → Prop :=
+fun {Ω} [MeasurableSpace Ω] g P [MeasureTheory.IsFiniteMeasure P] p μ =>
+  ∀ (s : ℝ),
+    0 < s →
+      ∃ (hf : MeasureTheory.IsFiniteMeasure (μ.restrict (Thesis.Rooted.regionAbove s))),
+        Filter.Tendsto (Thesis.Rooted.experiments g P p s) (nhdsWithin 0 (Set.Ioi 0))
+          (nhds (Thesis.Rooted.slice μ s hf))
+def Thesis.Rooted.regionAbove : ℝ → Set Thesis.Rooted.Curve :=
+fun s => {x | s < Thesis.Rooted.extent x}
+def Thesis.Rooted.AtCut.{u_1} : {Ω : Type u_1} →
+  [inst : MeasurableSpace Ω] →
+    ℝ → MeasureTheory.Measure Ω → (ℝ → Ω → Thesis.Rooted.Arc) → ℝ → MeasureTheory.Measure Thesis.Rooted.Root → Prop :=
+fun {Ω} [MeasurableSpace Ω] g P p s m =>
+  ∀ (f : Thesis.Rooted.Arc → ℝ),
+    Thesis.Rooted.ArcTest f →
+      Filter.Tendsto (Thesis.Rooted.scaleTest g P p s f) (nhdsWithin 0 (Set.Ioi 0))
+        (nhds (∫ (q : Thesis.Rooted.Root), f ↑q ∂m))
+def Thesis.Rooted.ArcTest : (Thesis.Rooted.Arc → ℝ) → Prop :=
+fun F =>
+  Continuous F ∧
+    (∃ C, ∀ (p : Thesis.Rooted.Arc), ‖F p‖ ≤ C) ∧ ∀ (p q : Thesis.Rooted.Arc), Thesis.Rooted.SameArc p q → F p = F q
+def Thesis.Rooted.scaleTest.{u_1} : {Ω : Type u_1} →
+  [inst : MeasurableSpace Ω] →
+    ℝ → MeasureTheory.Measure Ω → (ℝ → Ω → Thesis.Rooted.Arc) → ℝ → (Thesis.Rooted.Arc → ℝ) → ℝ → ℝ :=
+fun {Ω} [MeasurableSpace Ω] g P p s f r =>
+  r ^ (-Thesis.Radius.shape g) * ∫ (w : Ω) in Thesis.Rooted.beyond s (p r), f (p r w) ∂P
+def Thesis.Rooted.domain : Thesis.Rooted.Root → Set ℂ :=
+fun p => connectedComponentIn (Thesis.Geometry.upper \ Set.range ⇑↑↑p) Complex.I
+def Thesis.Rooted.encloses : Set Thesis.Rooted.Root :=
+{p | Thesis.Transience.Inside (⇑↑↑p) Complex.I}
+def Thesis.Rooted.planarRadius : Thesis.Rooted.Root → ℝ :=
+fun p =>
+  sSup
+    {d |
+      ∃ u,
+        DifferentiableOn ℂ u Thesis.Geometry.disk ∧
+          u 0 = Complex.I ∧ Set.MapsTo u Thesis.Geometry.disk (Thesis.Rooted.domain p) ∧ ‖deriv u 0‖ = d}
+def Thesis.Rooted.Formula : ℝ → MeasureTheory.Measure Thesis.Rooted.Root → Prop :=
+fun κ ν =>
+  ∀ (α : ℝ),
+    ∫⁻ (q : Thesis.Rooted.Root),
+        ENNReal.ofReal
+          ((Thesis.Rooted.planarRadius q / 2) ^ (2 * Thesis.Radius.delta (√κ) α - 2)) ∂ν[|Thesis.Rooted.encloses] =
+      if √κ / 2 < α ∧ α < Thesis.Radius.Q √κ + 2 / √κ then
+        ENNReal.ofReal (Real.Gamma (2 * α / √κ - 1) * Real.Gamma (8 / κ + 1 - 2 * α / √κ) / Real.Gamma (8 / κ - 1))
+      else ⊤
+def Thesis.Radius.delta : ℝ → ℝ → ℝ :=
+fun g a => a * (Thesis.Radius.Q g - a / 2) / 2
+def Thesis.Radius.Q : ℝ → ℝ :=
+fun g => 2 / g + g / 2
+def Thesis.Radius.shape : ℝ → ℝ :=
+fun g => 8 / g ^ 2 - 1
+def Thesis.Angle.massConstant : ℝ → ℝ :=
+fun h => Real.Gamma ((h + 1) / 2) / (h * √Real.pi * Real.Gamma (h / 2))
+def Thesis.Enclosure.E : ℂ → Set Thesis.Rooted.Curve :=
+fun q => {x | (x, q) ∈ Thesis.Enclosure.openWind}
+def Thesis.Enclosure.openWind : Set (Thesis.Rooted.Curve × ℂ) :=
+(closure {x | ∃ f, f 0 = f 1 ∧ Thesis.Rooted.quotientPath f = x.1 ∧ ¬Thesis.Enclosure.Turn f x.2})ᶜ
+def Thesis.Enclosure.law : ℝ → MeasureTheory.Measure Thesis.Rooted.Root → MeasureTheory.Measure Thesis.Rooted.Curve :=
+fun r μ => MeasureTheory.Measure.map (Thesis.Enclosure.shift r) (Thesis.Rooted.ordered μ)
+def Thesis.Enclosure.area : Thesis.Rooted.Curve → ENNReal :=
+fun x => Thesis.Enclosure.planar (Thesis.Enclosure.domain x)
+def Thesis.Enclosure.weight : ℝ → ℂ → ℝ :=
+fun r z => z.im / ‖z - ↑r‖ ^ 2
+def Thesis.Enclosure.intensity : ENNReal → ℝ → ℝ → ℂ → ENNReal :=
+fun c l r q => c * ENNReal.ofReal (Thesis.Enclosure.weight r q ^ l)
+def Thesis.Enclosure.mixture : ENNReal →
+  ℝ → ℝ → MeasureTheory.Measure Thesis.Rooted.Curve → MeasureTheory.Measure Thesis.Rooted.Curve :=
+fun c l r ν => Thesis.Enclosure.planar.bind (Thesis.Enclosure.weighted c l r ν)
+structure SLE.Ordinary (κ : ℝ) : Type
+number of parameters: 1
+fields:
+  SLE.Ordinary.pos : 0 < κ
+  SLE.Ordinary.lt_four : κ < 4
+  SLE.Ordinary.chords : ℝ → Thesis.Transience.Paths → Thesis.Rooted.Arc
+  SLE.Ordinary.source : Thesis.Rooted.PlanarChords Thesis.Boundary.pathLaw Thesis.Transience.coord (√κ) self.chords
+  SLE.Ordinary.lift : MeasureTheory.Measure Thesis.Rooted.Root
+  SLE.Ordinary.bubble : Thesis.Rooted.Bubble (√κ) Thesis.Boundary.pathLaw self.chords self.lift
+constructor:
+  SLE.Ordinary.mk {κ : ℝ} (pos : 0 < κ) (lt_four : κ < 4) (chords : ℝ → Thesis.Transience.Paths → Thesis.Rooted.Arc)
+    (source : Thesis.Rooted.PlanarChords Thesis.Boundary.pathLaw Thesis.Transience.coord (√κ) chords)
+    (lift : MeasureTheory.Measure Thesis.Rooted.Root)
+    (bubble : Thesis.Rooted.Bubble (√κ) Thesis.Boundary.pathLaw chords lift) : SLE.Ordinary κ
+def SLE.Ordinary.law : {κ : ℝ} → SLE.Ordinary κ → ℝ → MeasureTheory.Measure Thesis.Rooted.Curve :=
+fun {κ} B r => Thesis.Enclosure.law r B.lift
+def SLE.normalization : ℝ → ENNReal :=
+fun κ => ENNReal.ofReal (Thesis.Angle.massConstant (8 / κ - 1))
+def SLE.RelativeTest.{u_1, u_2} : {X : Type u_1} → {Y : Type u_2} → [MetricSpace Y] → (X → Y) → (X → ℝ) → Prop :=
+fun {X} {Y} [MetricSpace Y] π f => ∀ (x : X), SLE.RelativeTestAt π f x
+def SLE.pinnedAt : ℝ → ℂ → Thesis.Rooted.Root → Thesis.Rooted.Curve :=
+fun r q x =>
+  have z := q - ↑r;
+  Thesis.Enclosure.observed (Thesis.Enclosure.weight 0 z) (-z.re / ‖z‖ ^ 2) ↑↑x
+def SLE.Ordinary.marked : {κ : ℝ} → SLE.Ordinary κ → ℝ → ℂ → MeasureTheory.Measure Thesis.Rooted.Root :=
+fun {κ} B r q => B.lift[|SLE.translated r ⁻¹' Thesis.Enclosure.E q]
+def SLE.extremalRadius : Set ℂ → ℂ → ℝ :=
+fun D z =>
+  sSup {r | ∃ u, DifferentiableOn ℂ u (Metric.ball 0 1) ∧ u 0 = z ∧ Set.MapsTo u (Metric.ball 0 1) D ∧ ‖deriv u 0‖ = r}
+def SLE.diskSizes : Set ℂ → ℂ → Set ℝ :=
+fun D z =>
+  {r | ∃ u, DifferentiableOn ℂ u (Metric.ball 0 1) ∧ u 0 = z ∧ Set.MapsTo u (Metric.ball 0 1) D ∧ ‖deriv u 0‖ = r}
+def SLE.traceGraph : Set (Thesis.Rooted.Curve × ℂ) :=
+closure {p | ∃ f, Thesis.Rooted.quotientPath f = p.1 ∧ p.2 ∈ Set.range ⇑f}
+def SLE.curveTrace : Thesis.Rooted.Curve → Set ℂ :=
+fun x => {z | (x, z) ∈ SLE.traceGraph}
+def SLE.slitDomain : Thesis.Rooted.Curve → Set ℂ :=
+fun x => Thesis.Geometry.upper \ SLE.curveTrace x
+def SLE.markedComponent : ℂ → Thesis.Rooted.Curve → Set ℂ :=
+fun q x => connectedComponentIn (SLE.slitDomain x) q
+def SLE.normalizedRadius : ℂ → Thesis.Rooted.Curve → ℝ :=
+fun q x => SLE.extremalRadius (SLE.markedComponent q x) q / (2 * q.im)
+def SLE.pinPoint : ℝ → ℂ → ℂ → ℂ :=
+fun r q v =>
+  have z := q - ↑r;
+  Thesis.Enclosure.twist (Thesis.Enclosure.weight 0 z) (-z.re / ‖z‖ ^ 2) (v - ↑r)
+def SLE.enclosedPairs : Set (ℂ × Thesis.Rooted.Curve) :=
+{p | p.2 ∈ Thesis.Enclosure.E p.1}
+def SLE.randomRadius : ℂ × Thesis.Rooted.Curve → ℝ :=
+fun p => SLE.normalizedRadius p.1 p.2
+def SLE.markWeight : ℝ → ℝ → ℂ → ENNReal :=
+fun κ r q => ENNReal.ofReal (Thesis.Enclosure.weight r q ^ (8 / κ - 1))
+def SLE.markMass : ℝ → ℝ → Set ℂ → ENNReal :=
+fun κ r K => ∫⁻ (q : ℂ) in K, SLE.markWeight κ r q
+def SLE.weightedMarks : ℝ → ℝ → Set ℂ → MeasureTheory.Measure ℂ :=
+fun κ r K => (MeasureTheory.volume.restrict K).withDensity (SLE.markWeight κ r)
+def SLE.markLaw : ℝ → ℝ → Set ℂ → MeasureTheory.Measure ℂ :=
+fun κ r K => (SLE.weightedMarks κ r K)[|Set.univ]
+def SLE.Ordinary.radiusLaw : {κ : ℝ} → SLE.Ordinary κ → MeasureTheory.Measure ℝ :=
+fun {κ} B => MeasureTheory.Measure.map (SLE.normalizedRadius Complex.I) (B.law 0)[|Thesis.Enclosure.E Complex.I]
+def SLE.Ordinary.areaMarked : {κ : ℝ} → SLE.Ordinary κ → ℝ → Set ℂ → MeasureTheory.Measure (ℂ × Thesis.Rooted.Curve) :=
+fun {κ} B r K => ((MeasureTheory.volume.restrict K).prod (B.law r)).restrict SLE.enclosedPairs
+def SLE.Ordinary.randomMarked : {κ : ℝ} →
+  SLE.Ordinary κ → ℝ → Set ℂ → MeasureTheory.Measure (ℂ × Thesis.Rooted.Curve) :=
+fun {κ} B r K => (B.areaMarked r K)[|Set.univ]
+def SLE.orderedPair : ℝ → ℂ × Thesis.Rooted.Root → ℂ × Thesis.Rooted.Curve :=
+fun r => Prod.map id (SLE.translated r)
+def SLE.interiorRatio : ℝ → ℂ × Thesis.Rooted.Root → ℝ :=
+fun r p =>
+  SLE.extremalRadius (connectedComponentIn (Set.range ⇑(Thesis.Enclosure.plus r ↑↑p.2))ᶜ p.1) p.1 / (2 * p.1.im)
+def SLE.Ordinary.randomMarkedLift : {κ : ℝ} →
+  SLE.Ordinary κ → ℝ → Set ℂ → MeasureTheory.Measure (ℂ × Thesis.Rooted.Root) :=
+fun {κ} B r K => ((MeasureTheory.volume.restrict K).prod B.lift)[|SLE.orderedPair r ⁻¹' SLE.enclosedPairs]
+def RandomChecks.disk : Set ℂ :=
+Metric.closedBall (5 + 4 * Complex.I) 1
+def SLE.NoPause : Thesis.Rooted.Plane → Prop :=
+fun p => ∀ (a b : Thesis.Rooted.Time), a < b → ∃ u ∈ Set.Ioo a b, ∃ v ∈ Set.Ioo a b, p u ≠ p v
+def SLE.RelativeTestAt.{u_1, u_2} : {X : Type u_1} → {Y : Type u_2} → [MetricSpace Y] → (X → Y) → (X → ℝ) → X → Prop :=
+fun {X} {Y} [MetricSpace Y] π f x => ∀ ε > 0, ∃ δ > 0, ∀ (z : X), dist (π x) (π z) < δ → dist (f x) (f z) < ε
+def SLE.DegreeOne : (Thesis.Rooted.Curve → ℝ) → Prop :=
+fun G =>
+  ∀ (a : ℝ),
+    0 < a → ∀ (p : Thesis.Rooted.Plane), G (Thesis.Rooted.quotientPath (↑a • p)) = a * G (Thesis.Rooted.quotientPath p)
+def SLE.Ordinary.gaugeChords : {κ : ℝ} →
+  SLE.Ordinary κ → (Thesis.Rooted.Curve → ℝ) → ℝ → ℝ → MeasureTheory.FiniteMeasure Thesis.Rooted.Curve :=
+fun {κ} B G s ε =>
+  ⟨ENNReal.ofReal (ε ^ (-(8 / κ - 1))) •
+      (MeasureTheory.Measure.map (Thesis.Rooted.observation (B.chords ε)) Thesis.Boundary.pathLaw).restrict
+        {x | s < G x},
+    ⋯⟩
+Thesis.Bridge.avoids.{u_1} {Ω : Type u_1} [m : MeasurableSpace Ω] {P : MeasureTheory.Measure Ω} {B : NNReal → Ω → ℝ}
+  {p : ℝ → Ω → Thesis.Rooted.Arc} {g : ℝ} {ν : MeasureTheory.ProbabilityMeasure Thesis.Rooted.Plane}
+  (hc : Thesis.Compactness.Cluster P p ν) (hB : ProbabilityTheory.IsBrownianReal B P) (hg : 0 < g) (hg' : g < 2)
+  (h : Thesis.Rooted.PlanarChords P B g p) :
+  ∀ᵐ (f : Thesis.Rooted.Plane) ∂↑ν, ∀ (v : Thesis.Rooted.Time), f v ≠ Complex.I
+Thesis.Bridge.regular_limit.{u_1} {Ω : Type u_1} [m : MeasurableSpace Ω] {P : MeasureTheory.Measure Ω}
+  {B : NNReal → Ω → ℝ} {p : ℝ → Ω → Thesis.Rooted.Arc} {g : ℝ}
+  {ν : MeasureTheory.ProbabilityMeasure Thesis.Rooted.Plane} (hc : Thesis.Compactness.Cluster P p ν)
+  (hB : ProbabilityTheory.IsBrownianReal B P) (hg : 0 < g) (hg' : g < 2) (h : Thesis.Rooted.PlanarChords P B g p) :
+  ∀ᵐ (f : Thesis.Rooted.Plane) ∂↑ν, Thesis.Compactness.Regular f
+Thesis.Bridge.canonical : ProbabilityTheory.IsBrownianReal Thesis.Transience.coord Thesis.Boundary.pathLaw
+Thesis.Bridge.proposition_1_1_5 {κ : ℝ} (hk : 0 < κ) (hk' : κ < 4) :
+  ∃ p,
+    Thesis.Rooted.PlanarChords Thesis.Boundary.pathLaw Thesis.Transience.coord (√κ) p ∧
+      ∃ μ,
+        Thesis.Rooted.Bubble (√κ) Thesis.Boundary.pathLaw p μ ∧
+          MeasureTheory.SigmaFinite (Thesis.Rooted.ordered μ) ∧
+            (Thesis.Rooted.ordered μ) Set.univ = ⊤ ∧
+              Thesis.Rooted.WeakEndpoint (√κ) Thesis.Boundary.pathLaw p (Thesis.Rooted.ordered μ) ∧
+                (∀ s > 0, μ.real (Thesis.Rooted.above s) = Thesis.Boundary.cutoffMass (√κ) s) ∧
+                  μ.real Thesis.Rooted.encloses = Thesis.Angle.massConstant (Thesis.Radius.shape √κ) ∧
+                    0 < μ Thesis.Rooted.encloses ∧
+                      μ Thesis.Rooted.encloses < ⊤ ∧
+                        MeasureTheory.NullMeasurableSet Thesis.Rooted.encloses μ ∧
+                          MeasureTheory.IsProbabilityMeasure μ[|Thesis.Rooted.encloses] ∧ Thesis.Rooted.Formula κ μ
+Thesis.Bridge.unique_ordered {κ : ℝ} (hk : 0 < κ) (hk' : κ < 4) :
+  ∃! M,
+    ∃ p,
+      Thesis.Rooted.PlanarChords Thesis.Boundary.pathLaw Thesis.Transience.coord (√κ) p ∧
+        ∃ μ, Thesis.Rooted.Bubble (√κ) Thesis.Boundary.pathLaw p μ ∧ Thesis.Rooted.ordered μ = M
+Thesis.Enclosure.lemma_4_3_1 {κ : ℝ} (hk : 0 < κ) (hk' : κ < 4) :
+  ∃ p,
+    Thesis.Rooted.PlanarChords Thesis.Boundary.pathLaw Thesis.Transience.coord (√κ) p ∧
+      ∃ μ,
+        Thesis.Rooted.Bubble (√κ) Thesis.Boundary.pathLaw p μ ∧
+          (Thesis.Enclosure.law 0 μ) (Thesis.Enclosure.E Complex.I) = Thesis.Enclosure.constant √κ ∧
+            0 < Thesis.Enclosure.constant √κ ∧
+              Thesis.Enclosure.constant √κ < ⊤ ∧
+                ∀ (r : ℝ),
+                  MeasureTheory.SigmaFinite (Thesis.Enclosure.law r μ) ∧
+                    (∀ᵐ (x : Thesis.Rooted.Curve) ∂Thesis.Enclosure.law r μ,
+                        0 < Thesis.Enclosure.area x ∧ Thesis.Enclosure.area x < ⊤) ∧
+                      (∀ (q : ℂ),
+                          0 < q.im →
+                            (Thesis.Enclosure.law r μ) (Thesis.Enclosure.E q) =
+                                Thesis.Enclosure.constant √κ *
+                                  ENNReal.ofReal (Thesis.Enclosure.weight r q ^ Thesis.Radius.shape √κ) ∧
+                              MeasureTheory.IsProbabilityMeasure (Thesis.Enclosure.law r μ)[|Thesis.Enclosure.E q]) ∧
+                        Thesis.Enclosure.law r μ =
+                          (Thesis.Enclosure.mixture (Thesis.Enclosure.constant √κ) (Thesis.Radius.shape √κ) r
+                                (Thesis.Enclosure.law r μ)).withDensity
+                            fun x => (Thesis.Enclosure.area x)⁻¹
+Thesis.Enclosure.shifted_inside (r : ℝ) {x : Thesis.Rooted.Root} (hx : Thesis.Rooted.SimpleRoot x) (z : ℂ) :
+  Thesis.Enclosure.shift r (Thesis.Rooted.forgetSpeed x) ∈ Thesis.Enclosure.E z ↔
+    Thesis.Transience.Inside (⇑(Thesis.Enclosure.plus r ↑↑x)) z
+Thesis.Enclosure.clear_ae {g : ℝ} {p : ℝ → Thesis.Transience.Paths → Thesis.Rooted.Arc}
+  {μ : MeasureTheory.Measure Thesis.Rooted.Root} (hg : 0 < g) (hg' : g < 2)
+  (h : Thesis.Rooted.PlanarChords Thesis.Boundary.pathLaw Thesis.Transience.coord g p)
+  (hb : Thesis.Rooted.Bubble g Thesis.Boundary.pathLaw p μ) (b : ℝ) :
+  ∀ᵐ (x : Thesis.Rooted.Root) ∂μ, Thesis.Enclosure.Clear b ↑↑x
+Thesis.Enclosure.covariance {a g : ℝ} {p : ℝ → Thesis.Transience.Paths → Thesis.Rooted.Arc}
+  {μ : MeasureTheory.Measure Thesis.Rooted.Root} (hg : 0 < g) (hg' : g < 2)
+  (h : Thesis.Rooted.PlanarChords Thesis.Boundary.pathLaw Thesis.Transience.coord g p)
+  (hb : Thesis.Rooted.Bubble g Thesis.Boundary.pathLaw p μ) (ha : 0 < a) (b : ℝ) :
+  Thesis.Enclosure.imageLaw a b μ = ENNReal.ofReal (a ^ Thesis.Radius.shape g) • Thesis.Rooted.ordered μ
+SLE.exists_ordinary {κ : ℝ} (hk : 0 < κ) (hk' : κ < 4) : Nonempty (SLE.Ordinary κ)
+SLE.Ordinary.law_unique {κ : ℝ} (B D : SLE.Ordinary κ) (r : ℝ) : B.law r = D.law r
+SLE.Ordinary.weakEndpoint {κ : ℝ} (B : SLE.Ordinary κ) :
+  Thesis.Rooted.WeakEndpoint (√κ) Thesis.Boundary.pathLaw B.chords (B.law 0)
+SLE.Ordinary.invariant_tests {κ : ℝ} (B : SLE.Ordinary κ) {s : ℝ} (hs : 0 < s) :
+  Thesis.Rooted.AtCut (√κ) Thesis.Boundary.pathLaw B.chords s (B.lift.restrict (Thesis.Rooted.above s))
+SLE.Ordinary.infinite {κ : ℝ} (B : SLE.Ordinary κ) : (B.law 0) Set.univ = ⊤
+SLE.Ordinary.finite_diameter {κ : ℝ} (B : SLE.Ordinary κ) {s : ℝ} (hs : 0 < s) : (B.law 0) {x | s < SLE.diameter x} < ⊤
+SLE.Ordinary.mass_lift {κ : ℝ} (B : SLE.Ordinary κ) :
+  B.lift Thesis.Rooted.encloses = SLE.normalization κ ∧
+    0 < B.lift Thesis.Rooted.encloses ∧ B.lift Thesis.Rooted.encloses < ⊤
+SLE.Ordinary.moment {κ : ℝ} (B : SLE.Ordinary κ) (α : ℝ) :
+  ∫⁻ (x : Thesis.Rooted.Root),
+      ENNReal.ofReal
+        ((Thesis.Rooted.planarRadius x / 2) ^ (2 * Thesis.Radius.delta (√κ) α - 2)) ∂B.lift[|Thesis.Rooted.encloses] =
+    if √κ / 2 < α ∧ α < Thesis.Radius.Q √κ + 2 / √κ then
+      ENNReal.ofReal (Real.Gamma (2 * α / √κ - 1) * Real.Gamma (8 / κ + 1 - 2 * α / √κ) / Real.Gamma (8 / κ - 1))
+    else ⊤
+SLE.Ordinary.enclosure_mass {κ : ℝ} (B : SLE.Ordinary κ) (r : ℝ) {q : ℂ} (hq : 0 < q.im) :
+  (B.law r) (Thesis.Enclosure.E q) = SLE.normalization κ * ENNReal.ofReal ((q.im / ‖q - ↑r‖ ^ 2) ^ (8 / κ - 1))
+SLE.Ordinary.enclosure_probability {κ : ℝ} (B : SLE.Ordinary κ) (r : ℝ) {q : ℂ} (hq : 0 < q.im) :
+  MeasureTheory.IsProbabilityMeasure (B.law r)[|Thesis.Enclosure.E q]
+SLE.Ordinary.integrate {κ : ℝ} (B : SLE.Ordinary κ) (r : ℝ) {F : Thesis.Rooted.Curve → ENNReal} (hF : Measurable F) :
+  ∫⁻ (x : Thesis.Rooted.Curve), F x ∂B.law r =
+    ∫⁻ (q : ℂ) in Thesis.Geometry.upper,
+      SLE.normalization κ * ENNReal.ofReal (Thesis.Enclosure.weight r q ^ (8 / κ - 1)) *
+        ∫⁻ (x : Thesis.Rooted.Curve), (Thesis.Enclosure.area x)⁻¹ * F x ∂(B.law r)[|Thesis.Enclosure.E q]
+SLE.Ordinary.marked_translate {κ : ℝ} (B : SLE.Ordinary κ) (r : ℝ) (q : ℂ) :
+  MeasureTheory.Measure.map (SLE.translated r) (B.marked r q) = (B.law r)[|Thesis.Enclosure.E q]
+SLE.Ordinary.marked_pin {κ : ℝ} (B : SLE.Ordinary κ) (r : ℝ) {q : ℂ} (hq : 0 < q.im) :
+  MeasureTheory.Measure.map (SLE.pinnedAt r q) (B.marked r q) = (B.law 0)[|Thesis.Enclosure.E Complex.I]
+SLE.RelativeTest.integral_tendsto.{u_1, u_2, u_3} {X : Type u_1} {Y : Type u_2} [MetricSpace Y] {π : X → Y} {f : X → ℝ}
+  {C : ℝ} [MeasurableSpace X] [MeasurableSpace Y] [BorelSpace Y] {ι : Type u_3} {l : Filter ι}
+  {μ : ι → MeasureTheory.FiniteMeasure X} {ν : MeasureTheory.FiniteMeasure X} (h : SLE.RelativeTest π f)
+  (hm : Measurable π) (hf : Measurable f) (hC : ∀ (x : X), ‖f x‖ ≤ C)
+  (hw : Filter.Tendsto (fun i => (μ i).map π) l (nhds (ν.map π))) :
+  Filter.Tendsto (fun i => ∫ (x : X), f x ∂↑(μ i)) l (nhds (∫ (x : X), f x ∂↑ν))
+SLE.radius_of_chart {D : Set ℂ} {z : ℂ} {f g : ℂ → ℂ} (hf : DifferentiableOn ℂ f (Metric.ball 0 1)) (hf0 : f 0 = z)
+  (hinto : Set.MapsTo f (Metric.ball 0 1) D) (hg : DifferentiableOn ℂ g D) (hginto : Set.MapsTo g D (Metric.ball 0 1))
+  (hinv : Set.LeftInvOn g f (Metric.ball 0 1)) (hr : Set.RightInvOn g f D) : SLE.extremalRadius D z = ‖deriv f 0‖
+SLE.test_limit.{u_1} {Ω : Type u_1} [MeasurableSpace Ω] {P : MeasureTheory.Measure Ω} [MeasureTheory.IsFiniteMeasure P]
+  {B : NNReal → Ω → ℝ} {p : ℝ → Ω → Thesis.Rooted.Arc} {g s : ℝ} {m : MeasureTheory.Measure Thesis.Rooted.Root}
+  (hw : Thesis.Rooted.WeakEndpoint g P p (Thesis.Rooted.ordered m)) (hp : Thesis.Rooted.PlanarChords P B g p)
+  (hs : 0 < s) : Thesis.Rooted.AtCut g P p s (m.restrict (Thesis.Rooted.above s))
+SLE.radius_component (D : Set ℂ) (z : ℂ) : SLE.extremalRadius (connectedComponentIn D z) z = SLE.extremalRadius D z
+SLE.radius_map_le {D V : Set ℂ} {z w d : ℂ} {T : ℂ → ℂ} (ht : DifferentiableOn ℂ T D) (hm : Set.MapsTo T D V)
+  (hz : T z = w) (hd : HasDerivAt T d z) (hd' : 0 < ‖d‖) (hv : BddAbove (SLE.diskSizes V w)) :
+  ‖d‖ * SLE.extremalRadius D z ≤ SLE.extremalRadius V w
+SLE.extremalRadius_lsc.{u_1} {X : Type u_1} [TopologicalSpace X] {U : X → Set ℂ} (ho : IsOpen {p | p.2 ∈ U p.1})
+  (hb : ∀ (x : X) (z : ℂ), BddAbove (SLE.diskSizes (U x) z)) :
+  LowerSemicontinuous fun p => SLE.extremalRadius (U p.1) p.2
+SLE.curveTrace_eq (f : Thesis.Rooted.Plane) : SLE.curveTrace (Thesis.Rooted.quotientPath f) = Set.range ⇑f
+SLE.markedComponent_eq (f : Thesis.Rooted.Plane) (q : ℂ) :
+  SLE.markedComponent q (Thesis.Rooted.quotientPath f) = connectedComponentIn (Thesis.Geometry.upper \ Set.range ⇑f) q
+SLE.normalizedRadius_path (q : ℂ) (f : Thesis.Rooted.Plane) :
+  SLE.normalizedRadius q (Thesis.Rooted.quotientPath f) =
+    SLE.extremalRadius (connectedComponentIn (Thesis.Geometry.upper \ Set.range ⇑f) q) q / (2 * q.im)
+SLE.normalizedRadius_joint : Measurable fun p => SLE.normalizedRadius p.2 p.1
+SLE.normalizedRadius_bounds {q : ℂ} {x : Thesis.Rooted.Curve} (h : q ∈ SLE.slitDomain x) :
+  SLE.normalizedRadius q x ∈ Set.Ioc 0 1
+SLE.upper_radius {q : ℂ} (hq : 0 < q.im) : SLE.extremalRadius Thesis.Geometry.upper q = 2 * q.im
+SLE.normalizedRadius_ratio {q : ℂ} (hq : 0 < q.im) (x : Thesis.Rooted.Curve) :
+  SLE.normalizedRadius q x = SLE.extremalRadius (SLE.markedComponent q x) q / SLE.extremalRadius Thesis.Geometry.upper q
+SLE.twist_deriv {z : ℂ} (a b : ℝ) (hz : 0 < z.im) :
+  HasDerivAt (Thesis.Enclosure.twist a b) (↑a / Thesis.Enclosure.den b z ^ 2) z
+SLE.twist_height {a : ℝ} (ha : 0 < a) (b : ℝ) (z : ℂ) :
+  ‖↑a / Thesis.Enclosure.den b z ^ 2‖ * z.im = (Thesis.Enclosure.twist a b z).im
+SLE.twist_component_image {z : ℂ} {a b : ℝ} {f : Thesis.Rooted.Plane} (ha : 0 < a) (hf : Thesis.Enclosure.Clear b f)
+  (hz : 0 < z.im) :
+  Thesis.Enclosure.twist a b '' SLE.markedComponent z (Thesis.Rooted.quotientPath f) =
+    SLE.markedComponent (Thesis.Enclosure.twist a b z) (Thesis.Enclosure.observed a b f)
+SLE.twist_radius {z : ℂ} {a b : ℝ} {f : Thesis.Rooted.Plane} (ha : 0 < a) (hf : Thesis.Enclosure.Clear b f)
+  (hz : 0 < z.im) :
+  SLE.normalizedRadius z (Thesis.Rooted.quotientPath f) =
+    SLE.normalizedRadius (Thesis.Enclosure.twist a b z) (Thesis.Enclosure.observed a b f)
+SLE.plus_radius {z : ℂ} (r : ℝ) (f : Thesis.Rooted.Plane) (hz : 0 < z.im) :
+  SLE.normalizedRadius z (Thesis.Rooted.quotientPath f) =
+    SLE.normalizedRadius (z + ↑r) (Thesis.Rooted.quotientPath (Thesis.Enclosure.plus r f))
+SLE.pinPoint_center (r : ℝ) {q : ℂ} (hq : 0 < q.im) : SLE.pinPoint r q q = Complex.I
+SLE.pinPoint_deriv_norm (r : ℝ) {q : ℂ} (hq : 0 < q.im) : ‖deriv (SLE.pinPoint r q) q‖ = 1 / q.im
+SLE.normalizedRadius_forget (x : Thesis.Rooted.Root) :
+  SLE.normalizedRadius Complex.I (Thesis.Rooted.forgetSpeed x) = Thesis.Rooted.planarRadius x / 2
+SLE.normalizedRadius_pin (r : ℝ) {q : ℂ} (hq : 0 < q.im) (x : Thesis.Rooted.Root)
+  (hc : Thesis.Enclosure.Clear (-(q - ↑r).re / ‖q - ↑r‖ ^ 2) ↑↑x) :
+  SLE.normalizedRadius q (SLE.translated r x) = SLE.normalizedRadius Complex.I (SLE.pinnedAt r q x)
+SLE.enclosed_component (r : ℝ) {q : ℂ} {x : Thesis.Rooted.Root} (hx : Thesis.Rooted.SimpleRoot x)
+  (he : SLE.translated r x ∈ Thesis.Enclosure.E q) :
+  SLE.markedComponent q (SLE.translated r x) = connectedComponentIn (Set.range ⇑(Thesis.Enclosure.plus r ↑↑x))ᶜ q ∧
+    Bornology.IsBounded (SLE.markedComponent q (SLE.translated r x))
+SLE.normalizedRadius_enclosed (r : ℝ) {q : ℂ} (hq : 0 < q.im) {x : Thesis.Rooted.Root} (hx : Thesis.Rooted.SimpleRoot x)
+  (he : SLE.translated r x ∈ Thesis.Enclosure.E q) :
+  SLE.normalizedRadius q (SLE.translated r x) =
+    SLE.extremalRadius (connectedComponentIn (Set.range ⇑(Thesis.Enclosure.plus r ↑↑x))ᶜ q) q /
+      SLE.extremalRadius Thesis.Geometry.upper q
+SLE.Ordinary.conditioned_forget {κ : ℝ} (B : SLE.Ordinary κ) :
+  MeasureTheory.Measure.map Thesis.Rooted.forgetSpeed B.lift[|Thesis.Rooted.encloses] =
+    (B.law 0)[|Thesis.Enclosure.E Complex.I]
+SLE.Ordinary.geometric_lift_ae {κ : ℝ} (B : SLE.Ordinary κ) (r : ℝ) {q : ℂ} (hq : 0 < q.im) :
+  ∀ᵐ (x : Thesis.Rooted.Root) ∂B.marked r q,
+    Bornology.IsBounded (connectedComponentIn (Set.range ⇑(Thesis.Enclosure.plus r ↑↑x))ᶜ q) ∧
+      SLE.normalizedRadius q (SLE.translated r x) =
+        SLE.extremalRadius (connectedComponentIn (Set.range ⇑(Thesis.Enclosure.plus r ↑↑x))ᶜ q) q /
+          SLE.extremalRadius Thesis.Geometry.upper q
+SLE.Ordinary.normalizedRadius_pin_ae {κ : ℝ} (B : SLE.Ordinary κ) (r : ℝ) {q : ℂ} (hq : 0 < q.im) :
+  SLE.normalizedRadius q ∘ SLE.translated r =ᵐ[B.marked r q] SLE.normalizedRadius Complex.I ∘ SLE.pinnedAt r q
+SLE.Ordinary.radius_distribution_probability {κ : ℝ} (B : SLE.Ordinary κ) (r : ℝ) {q : ℂ} (hq : 0 < q.im) :
+  MeasureTheory.IsProbabilityMeasure
+    (MeasureTheory.Measure.map (SLE.normalizedRadius q) (B.law r)[|Thesis.Enclosure.E q])
+SLE.Ordinary.normalizedRadius_law {κ : ℝ} (B : SLE.Ordinary κ) (r : ℝ) {q : ℂ} (hq : 0 < q.im) :
+  MeasureTheory.Measure.map (SLE.normalizedRadius q) (B.law r)[|Thesis.Enclosure.E q] =
+    MeasureTheory.Measure.map (SLE.normalizedRadius Complex.I) (B.law 0)[|Thesis.Enclosure.E Complex.I]
+SLE.Ordinary.radius_at_two_marks {κ : ℝ} (B D : SLE.Ordinary κ) (r s : ℝ) {q w : ℂ} (hq : 0 < q.im) (hw : 0 < w.im) :
+  MeasureTheory.Measure.map (SLE.normalizedRadius q) (B.law r)[|Thesis.Enclosure.E q] =
+    MeasureTheory.Measure.map (SLE.normalizedRadius w) (D.law s)[|Thesis.Enclosure.E w]
+SLE.Ordinary.normalizedRadius_law_lift {κ : ℝ} (B : SLE.Ordinary κ) (r : ℝ) {q : ℂ} (hq : 0 < q.im) :
+  MeasureTheory.Measure.map (SLE.normalizedRadius q) (B.law r)[|Thesis.Enclosure.E q] =
+    MeasureTheory.Measure.map (fun x => Thesis.Rooted.planarRadius x / 2) B.lift[|Thesis.Rooted.encloses]
+SLE.Ordinary.normalizedRadius_ae {κ : ℝ} (B : SLE.Ordinary κ) (r : ℝ) {q : ℂ} (hq : 0 < q.im) :
+  ∀ᵐ (x : Thesis.Rooted.Curve) ∂(B.law r)[|Thesis.Enclosure.E q], SLE.normalizedRadius q x ∈ Set.Ioc 0 1
+SLE.Ordinary.marked_moment {κ : ℝ} (B : SLE.Ordinary κ) (r : ℝ) {q : ℂ} (hq : 0 < q.im) (α : ℝ) :
+  ∫⁻ (x : Thesis.Rooted.Curve),
+      ENNReal.ofReal
+        (SLE.normalizedRadius q x ^ (2 * Thesis.Radius.delta (√κ) α - 2)) ∂(B.law r)[|Thesis.Enclosure.E q] =
+    if √κ / 2 < α ∧ α < Thesis.Radius.Q √κ + 2 / √κ then
+      ENNReal.ofReal (Real.Gamma (2 * α / √κ - 1) * Real.Gamma (8 / κ + 1 - 2 * α / √κ) / Real.Gamma (8 / κ - 1))
+    else ⊤
+SLE.moving_mark {κ : ℝ} (hk : 0 < κ) (hk' : κ < 4) :
+  ∃ B,
+    ∀ (r : ℝ) (q : ℂ),
+      0 < q.im →
+        MeasureTheory.IsProbabilityMeasure (B.law r)[|Thesis.Enclosure.E q] ∧
+          MeasureTheory.IsProbabilityMeasure (B.law 0)[|Thesis.Enclosure.E Complex.I] ∧
+            MeasureTheory.Measure.map (SLE.normalizedRadius q) (B.law r)[|Thesis.Enclosure.E q] =
+              MeasureTheory.Measure.map (SLE.normalizedRadius Complex.I) (B.law 0)[|Thesis.Enclosure.E Complex.I]
+MovingChecks.boundary_only {q : ℂ} (hq : 0 < q.im) : SLE.normalizedRadius q (Thesis.Rooted.quotientPath 0) = 1
+MovingChecks.mark_on_trace (f : Thesis.Rooted.Plane) (t : Thesis.Rooted.Time) :
+  SLE.normalizedRadius (f t) (Thesis.Rooted.quotientPath f) = 0
+MovingChecks.vertical_chart (r y : ℝ) (hy : 0 < y) (v : ℂ) : SLE.pinPoint r (↑r + ↑y * Complex.I) v = (v - ↑r) / ↑y
+MovingChecks.off_axis_chart :
+  SLE.pinPoint 2 (5 + 4 * Complex.I) 2 = 0 ∧
+    SLE.pinPoint 2 (5 + 4 * Complex.I) (5 + 4 * Complex.I) = Complex.I ∧
+      ‖deriv (SLE.pinPoint 2 (5 + 4 * Complex.I)) (5 + 4 * Complex.I)‖ = 1 / 4
+MovingChecks.pole_exception :
+  ¬Thesis.Enclosure.Clear (-(3 + 4 * Complex.I).re / ‖3 + 4 * Complex.I‖ ^ 2)
+      (ContinuousMap.const Thesis.Rooted.Time (25 / 3))
+MovingChecks.quarter_moment (B : SLE.Ordinary 2) (r : ℝ) {q : ℂ} (hq : 0 < q.im) :
+  ∫⁻ (x : Thesis.Rooted.Curve), ENNReal.ofReal (SLE.normalizedRadius q x ^ (1 / 4)) ∂(B.law r)[|Thesis.Enclosure.E q] =
+    ENNReal.ofReal (1 / 2)
+MovingChecks.both_poles {κ : ℝ} (B : SLE.Ordinary κ) (r : ℝ) {q : ℂ} (hq : 0 < q.im) (α : ℝ) :
+  α ∈ {√κ / 2, Thesis.Radius.Q √κ + 2 / √κ} →
+    ∫⁻ (x : Thesis.Rooted.Curve),
+        ENNReal.ofReal
+          (SLE.normalizedRadius q x ^ (2 * Thesis.Radius.delta (√κ) α - 2)) ∂(B.law r)[|Thesis.Enclosure.E q] =
+      ⊤
+SLE.map_restrict_prod_of_cond.{u_1, u_2, u_3} {X : Type u_1} {Y : Type u_2} {Z : Type u_3} [MeasurableSpace X]
+  [MeasurableSpace Y] [MeasurableSpace Z] {μ : MeasureTheory.Measure X} {ν : MeasureTheory.Measure Y}
+  [MeasureTheory.SFinite ν] {ρ : MeasureTheory.Measure Z} [MeasureTheory.SFinite ρ] {s : Set (X × Y)}
+  (hs : MeasurableSet s) {F : X × Y → Z} (hF : Measurable F)
+  (h :
+    ∀ᵐ (x : X) ∂μ,
+      0 < ν (Prod.mk x ⁻¹' s) ∧
+        ν (Prod.mk x ⁻¹' s) < ⊤ ∧ MeasureTheory.Measure.map (F ∘ Prod.mk x) ν[|Prod.mk x ⁻¹' s] = ρ) :
+  MeasureTheory.Measure.map (fun p => (p.1, F p)) ((μ.prod ν).restrict s) =
+    (μ.withDensity fun x => ν (Prod.mk x ⁻¹' s)).prod ρ
+SLE.map_snd_restrict_prod.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [MeasurableSpace X] [MeasurableSpace Y]
+  (μ : MeasureTheory.Measure X) (ν : MeasureTheory.Measure Y) [MeasureTheory.SFinite μ] [MeasureTheory.SFinite ν]
+  {s : Set (X × Y)} (hs : MeasurableSet s) :
+  MeasureTheory.Measure.map Prod.snd ((μ.prod ν).restrict s) = ν.withDensity fun y => μ ((fun x => (x, y)) ⁻¹' s)
+SLE.map_cond_univ.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [MeasurableSpace X] [MeasurableSpace Y]
+  (μ : MeasureTheory.Measure X) {F : X → Y} (hF : Measurable F) :
+  MeasureTheory.Measure.map F μ[|Set.univ] = (MeasureTheory.Measure.map F μ)[|Set.univ]
+SLE.cond_prod_univ.{u_1, u_3} {X : Type u_1} {Z : Type u_3} [MeasurableSpace X] [MeasurableSpace Z]
+  (μ : MeasureTheory.Measure X) (ρ : MeasureTheory.Measure Z) [MeasureTheory.IsProbabilityMeasure ρ] :
+  (μ.prod ρ)[|Set.univ] = μ[|Set.univ].prod ρ
+SLE.enclosedPairs_meas : MeasurableSet SLE.enclosedPairs
+SLE.randomRadius_meas : Measurable SLE.randomRadius
+SLE.markWeight_meas (κ r : ℝ) : Measurable (SLE.markWeight κ r)
+SLE.markWeight_pos (κ r : ℝ) {q : ℂ} (hq : 0 < q.im) : 0 < SLE.markWeight κ r q
+SLE.markMass_pos (κ r : ℝ) {K : Set ℂ} (hu : K ⊆ Thesis.Geometry.upper) (hp : 0 < MeasureTheory.volume K) :
+  0 < SLE.markMass κ r K
+SLE.markMass_lt_top (κ r : ℝ) {K : Set ℂ} (hK : IsCompact K) (hu : K ⊆ Thesis.Geometry.upper) : SLE.markMass κ r K < ⊤
+SLE.markLaw_apply (κ r : ℝ) (K : Set ℂ) {A : Set ℂ} (hA : MeasurableSet A) :
+  (SLE.markLaw κ r K) A = (SLE.markMass κ r K)⁻¹ * SLE.markMass κ r (A ∩ K)
+SLE.markLaw_probability (κ r : ℝ) {K : Set ℂ} (hK : IsCompact K) (hu : K ⊆ Thesis.Geometry.upper)
+  (hp : 0 < MeasureTheory.volume K) : MeasureTheory.IsProbabilityMeasure (SLE.markLaw κ r K)
+SLE.Ordinary.radiusLaw_probability {κ : ℝ} (B : SLE.Ordinary κ) : MeasureTheory.IsProbabilityMeasure B.radiusLaw
+SLE.Ordinary.normalization_bounds {κ : ℝ} (B : SLE.Ordinary κ) : 0 < SLE.normalization κ ∧ SLE.normalization κ < ⊤
+SLE.Ordinary.areaMarked_curve {κ : ℝ} (B : SLE.Ordinary κ) (r : ℝ) (K : Set ℂ) :
+  MeasureTheory.Measure.map Prod.snd (B.areaMarked r K) =
+    (B.law r).withDensity fun x => MeasureTheory.volume ({q | x ∈ Thesis.Enclosure.E q} ∩ K)
+SLE.Ordinary.areaMarked_map {κ : ℝ} (B : SLE.Ordinary κ) (r : ℝ) {K : Set ℂ} (hK : MeasurableSet K)
+  (hu : K ⊆ Thesis.Geometry.upper) :
+  MeasureTheory.Measure.map (fun p => (p.1, SLE.randomRadius p)) (B.areaMarked r K) =
+    (SLE.normalization κ • SLE.weightedMarks κ r K).prod B.radiusLaw
+SLE.Ordinary.areaMarked_mass {κ : ℝ} (B : SLE.Ordinary κ) (r : ℝ) {K : Set ℂ} (hK : MeasurableSet K)
+  (hu : K ⊆ Thesis.Geometry.upper) : (B.areaMarked r K) Set.univ = SLE.normalization κ * SLE.markMass κ r K
+SLE.Ordinary.areaMarked_bounds {κ : ℝ} (B : SLE.Ordinary κ) (r : ℝ) {K : Set ℂ} (hK : IsCompact K)
+  (hu : K ⊆ Thesis.Geometry.upper) (hp : 0 < MeasureTheory.volume K) :
+  0 < (B.areaMarked r K) Set.univ ∧ (B.areaMarked r K) Set.univ < ⊤
+SLE.Ordinary.randomMarked_probability {κ : ℝ} (B : SLE.Ordinary κ) (r : ℝ) {K : Set ℂ} (hK : IsCompact K)
+  (hu : K ⊆ Thesis.Geometry.upper) (hp : 0 < MeasureTheory.volume K) :
+  MeasureTheory.IsProbabilityMeasure (B.randomMarked r K)
+SLE.Ordinary.randomMarked_curve {κ : ℝ} (B : SLE.Ordinary κ) (r : ℝ) (K : Set ℂ) :
+  MeasureTheory.Measure.map Prod.snd (B.randomMarked r K) =
+    ((B.law r).withDensity fun x => MeasureTheory.volume ({q | x ∈ Thesis.Enclosure.E q} ∩ K))[|Set.univ]
+SLE.Ordinary.randomMarked_map {κ : ℝ} (B : SLE.Ordinary κ) (r : ℝ) {K : Set ℂ} (hK : MeasurableSet K)
+  (hu : K ⊆ Thesis.Geometry.upper) :
+  MeasureTheory.Measure.map (fun p => (p.1, SLE.randomRadius p)) (B.randomMarked r K) =
+    (SLE.markLaw κ r K).prod B.radiusLaw
+SLE.Ordinary.randomMarked_mark {κ : ℝ} (B : SLE.Ordinary κ) (r : ℝ) {K : Set ℂ} (hK : MeasurableSet K)
+  (hu : K ⊆ Thesis.Geometry.upper) : MeasureTheory.Measure.map Prod.fst (B.randomMarked r K) = SLE.markLaw κ r K
+SLE.Ordinary.randomMarked_radius {κ : ℝ} (B : SLE.Ordinary κ) (r : ℝ) {K : Set ℂ} (hK : IsCompact K)
+  (hu : K ⊆ Thesis.Geometry.upper) (hp : 0 < MeasureTheory.volume K) :
+  MeasureTheory.Measure.map SLE.randomRadius (B.randomMarked r K) = B.radiusLaw
+SLE.Ordinary.randomMarked_indep {κ : ℝ} (B : SLE.Ordinary κ) (r : ℝ) {K : Set ℂ} (hK : IsCompact K)
+  (hu : K ⊆ Thesis.Geometry.upper) (hp : 0 < MeasureTheory.volume K) :
+  ProbabilityTheory.IndepFun Prod.fst SLE.randomRadius (B.randomMarked r K)
+SLE.Ordinary.randomMarked_mark_apply {κ : ℝ} (B : SLE.Ordinary κ) (r : ℝ) {K : Set ℂ} (hK : MeasurableSet K)
+  (hu : K ⊆ Thesis.Geometry.upper) {A : Set ℂ} (hA : MeasurableSet A) :
+  (B.randomMarked r K) (Prod.fst ⁻¹' A) = (SLE.markMass κ r K)⁻¹ * SLE.markMass κ r (A ∩ K)
+SLE.Ordinary.randomMarked_mark_pos_iff {κ : ℝ} (B : SLE.Ordinary κ) (r : ℝ) {K : Set ℂ} (hK : IsCompact K)
+  (hu : K ⊆ Thesis.Geometry.upper) {A : Set ℂ} (hA : MeasurableSet A) :
+  0 < (B.randomMarked r K) (Prod.fst ⁻¹' A) ↔ 0 < MeasureTheory.volume (A ∩ K)
+SLE.Ordinary.randomMarked_radius_cond {κ : ℝ} (B : SLE.Ordinary κ) (r : ℝ) {K : Set ℂ} (hK : IsCompact K)
+  (hu : K ⊆ Thesis.Geometry.upper) {A : Set ℂ} (hA : MeasurableSet A) (ha : 0 < MeasureTheory.volume (A ∩ K)) :
+  MeasureTheory.Measure.map SLE.randomRadius (B.randomMarked r K)[|Prod.fst ⁻¹' A] = B.radiusLaw
+SLE.Ordinary.randomMarked_ae {κ : ℝ} (B : SLE.Ordinary κ) (r : ℝ) {K : Set ℂ} (hK : IsCompact K)
+  (hu : K ⊆ Thesis.Geometry.upper) (hp : 0 < MeasureTheory.volume K) :
+  ∀ᵐ (p : ℂ × Thesis.Rooted.Curve) ∂B.randomMarked r K,
+    p.1 ∈ K ∧ 0 < p.1.im ∧ p.2 ∈ Thesis.Enclosure.E p.1 ∧ SLE.randomRadius p ∈ Set.Ioc 0 1
+SLE.Ordinary.randomMarked_moment {κ : ℝ} (B : SLE.Ordinary κ) (r : ℝ) {K : Set ℂ} (hK : IsCompact K)
+  (hu : K ⊆ Thesis.Geometry.upper) (hp : 0 < MeasureTheory.volume K) (α : ℝ) :
+  ∫⁻ (p : ℂ × Thesis.Rooted.Curve),
+      ENNReal.ofReal (SLE.randomRadius p ^ (2 * Thesis.Radius.delta (√κ) α - 2)) ∂B.randomMarked r K =
+    if √κ / 2 < α ∧ α < Thesis.Radius.Q √κ + 2 / √κ then
+      ENNReal.ofReal (Real.Gamma (2 * α / √κ - 1) * Real.Gamma (8 / κ + 1 - 2 * α / √κ) / Real.Gamma (8 / κ - 1))
+    else ⊤
+SLE.Ordinary.randomMarked_no_mark_atoms {κ : ℝ} (B : SLE.Ordinary κ) (r : ℝ) {K : Set ℂ} (hK : IsCompact K)
+  (hu : K ⊆ Thesis.Geometry.upper) (q : ℂ) : (B.randomMarked r K) {p | p.1 = q} = 0
+SLE.Ordinary.randomMarked_radius_nonconstant {κ : ℝ} (B : SLE.Ordinary κ) (r : ℝ) {K : Set ℂ} (hK : IsCompact K)
+  (hu : K ⊆ Thesis.Geometry.upper) (hp : 0 < MeasureTheory.volume K) (a : ℝ) :
+  ¬∀ᵐ (p : ℂ × Thesis.Rooted.Curve) ∂B.randomMarked r K, SLE.randomRadius p = a
+SLE.random_mark {κ : ℝ} (hk : 0 < κ) (hk' : κ < 4) :
+  ∃ B,
+    ∀ (r : ℝ) (K : Set ℂ),
+      IsCompact K →
+        K ⊆ Thesis.Geometry.upper →
+          0 < MeasureTheory.volume K →
+            MeasureTheory.IsProbabilityMeasure (B.randomMarked r K) ∧
+              ProbabilityTheory.IndepFun Prod.fst SLE.randomRadius (B.randomMarked r K) ∧
+                MeasureTheory.Measure.map (fun p => (p.1, SLE.normalizedRadius p.1 p.2)) (B.randomMarked r K) =
+                  (SLE.markLaw κ r K).prod
+                    (MeasureTheory.Measure.map (SLE.normalizedRadius Complex.I)
+                      (B.law 0)[|Thesis.Enclosure.E Complex.I])
+SLE.Ordinary.randomMarkedLift_map {κ : ℝ} (B : SLE.Ordinary κ) (r : ℝ) (K : Set ℂ) :
+  MeasureTheory.Measure.map (SLE.orderedPair r) (B.randomMarkedLift r K) = B.randomMarked r K
+SLE.Ordinary.randomMarkedLift_probability {κ : ℝ} (B : SLE.Ordinary κ) (r : ℝ) {K : Set ℂ} (hK : IsCompact K)
+  (hu : K ⊆ Thesis.Geometry.upper) (hp : 0 < MeasureTheory.volume K) :
+  MeasureTheory.IsProbabilityMeasure (B.randomMarkedLift r K)
+SLE.Ordinary.randomMarkedLift_geometry {κ : ℝ} (B : SLE.Ordinary κ) (r : ℝ) {K : Set ℂ} (hK : IsCompact K)
+  (hu : K ⊆ Thesis.Geometry.upper) (hp : 0 < MeasureTheory.volume K) :
+  ∀ᵐ (p : ℂ × Thesis.Rooted.Root) ∂B.randomMarkedLift r K,
+    p.1 ∈ K ∧
+      Thesis.Rooted.SimpleRoot p.2 ∧
+        Thesis.Transience.Inside (⇑(Thesis.Enclosure.plus r ↑↑p.2)) p.1 ∧
+          SLE.randomRadius (SLE.orderedPair r p) = SLE.interiorRatio r p
+SLE.Ordinary.interiorRatio_ae {κ : ℝ} (B : SLE.Ordinary κ) (r : ℝ) {K : Set ℂ} (hK : IsCompact K)
+  (hu : K ⊆ Thesis.Geometry.upper) (hp : 0 < MeasureTheory.volume K) :
+  SLE.randomRadius ∘ SLE.orderedPair r =ᵐ[B.randomMarkedLift r K] SLE.interiorRatio r
+SLE.Ordinary.interiorRatio_aemeasurable {κ : ℝ} (B : SLE.Ordinary κ) (r : ℝ) {K : Set ℂ} (hK : IsCompact K)
+  (hu : K ⊆ Thesis.Geometry.upper) (hp : 0 < MeasureTheory.volume K) :
+  AEMeasurable (SLE.interiorRatio r) (B.randomMarkedLift r K)
+SLE.Ordinary.interiorRatio_indep {κ : ℝ} (B : SLE.Ordinary κ) (r : ℝ) {K : Set ℂ} (hK : IsCompact K)
+  (hu : K ⊆ Thesis.Geometry.upper) (hp : 0 < MeasureTheory.volume K) :
+  ProbabilityTheory.IndepFun Prod.fst (SLE.interiorRatio r) (B.randomMarkedLift r K)
+RandomChecks.disk_window :
+  IsCompact RandomChecks.disk ∧ RandomChecks.disk ⊆ Thesis.Geometry.upper ∧ 0 < MeasureTheory.volume RandomChecks.disk
+RandomChecks.disk_example :
+  ∃ B,
+    MeasureTheory.IsProbabilityMeasure (B.randomMarked 2 RandomChecks.disk) ∧
+      ProbabilityTheory.IndepFun Prod.fst SLE.randomRadius (B.randomMarked 2 RandomChecks.disk) ∧
+        MeasureTheory.IsProbabilityMeasure (B.randomMarkedLift 2 RandomChecks.disk) ∧
+          ProbabilityTheory.IndepFun Prod.fst (SLE.interiorRatio 2) (B.randomMarkedLift 2 RandomChecks.disk)
+RandomChecks.subdisk_moment (B : SLE.Ordinary 2) :
+  ∫⁻ (p : ℂ × Thesis.Rooted.Curve),
+      ENNReal.ofReal
+        (SLE.randomRadius p ^
+          (1 / 4)) ∂(B.randomMarked 2 RandomChecks.disk)[|Prod.fst ⁻¹' Metric.ball (5 + 4 * Complex.I) (1 / 2)] =
+    ENNReal.ofReal (1 / 2)
+RandomChecks.off_axis_weight (B : SLE.Ordinary (8 / 3)) :
+  SLE.markWeight (8 / 3) 2 (5 + 4 * Complex.I) = ENNReal.ofReal (16 / 625) ∧
+    (B.law 2) (Thesis.Enclosure.E (5 + 4 * Complex.I)) = ENNReal.ofReal (4 / 625)
+RandomChecks.singleton_window {κ : ℝ} (B : SLE.Ordinary κ) (r : ℝ) (q : ℂ) :
+  B.areaMarked r {q} = 0 ∧ ¬MeasureTheory.IsProbabilityMeasure (B.randomMarked r {q})
+RandomChecks.both_poles {κ : ℝ} (B : SLE.Ordinary κ) (r α : ℝ) :
+  α ∈ {√κ / 2, Thesis.Radius.Q √κ + 2 / √κ} →
+    ∫⁻ (p : ℂ × Thesis.Rooted.Curve),
+        ENNReal.ofReal (SLE.randomRadius p ^ (2 * Thesis.Radius.delta (√κ) α - 2)) ∂B.randomMarked r RandomChecks.disk =
+      ⊤
+SLE.approximate_clock (τ : C(Thesis.Rooted.Time, Thesis.Rooted.Time)) (hτ : Monotone ⇑τ) (h₀ : τ 0 = 0) (h₁ : τ 1 = 1)
+  {ε : ℝ} (hε : 0 < ε) : ∃ σ, ∀ (t : Thesis.Rooted.Time), dist (τ t) (↑σ t) < ε
+SLE.reparametrize_monotone (p : Thesis.Rooted.Plane) (τ : C(Thesis.Rooted.Time, Thesis.Rooted.Time)) (hτ : Monotone ⇑τ)
+  (h₀ : τ 0 = 0) (h₁ : τ 1 = 1) : Thesis.Rooted.quotientPath (ContinuousMap.comp p τ) = Thesis.Rooted.quotientPath p
+SLE.noPause_of_simple {p : Thesis.Rooted.Plane} (hp : Set.InjOn (⇑p) (Set.Iio 1)) : SLE.NoPause p
+SLE.same_curve_iff_clock {p q : Thesis.Rooted.Plane} (hp : SLE.NoPause p) (hq : SLE.NoPause q) :
+  Thesis.Rooted.quotientPath p = Thesis.Rooted.quotientPath q ↔ ∃ σ, p = ContinuousMap.comp q (↑σ).toContinuousMap
+SLE.holomorphic_inverse {U D : Set ℂ} {f g : ℂ → ℂ} (ho : IsOpen U) (hf : DifferentiableOn ℂ f U) (hb : Set.BijOn f U D)
+  (hi : Set.InvOn g f U D) : DifferentiableOn ℂ g D
+SLE.radius_of_bijOn {D : Set ℂ} {f : ℂ → ℂ} {z : ℂ} (hf : DifferentiableOn ℂ f (Metric.ball 0 1))
+  (hb : Set.BijOn f (Metric.ball 0 1) D) (hz : f 0 = z) : SLE.extremalRadius D z = ‖deriv f 0‖
+SLE.radius_chart_iff {D : Set ℂ} {z : ℂ} {r : ℝ}
+  (hc : ∃ u, DifferentiableOn ℂ u (Metric.ball 0 1) ∧ Set.BijOn u (Metric.ball 0 1) D ∧ u 0 = z) :
+  (∃ u, DifferentiableOn ℂ u (Metric.ball 0 1) ∧ Set.BijOn u (Metric.ball 0 1) D ∧ u 0 = z ∧ ‖deriv u 0‖ = r) ↔
+    SLE.extremalRadius D z = r
+SLE.RelativeTest.integral_tendsto_ae.{u_1, u_2, u_3} {X : Type u_1} {Y : Type u_2} [MetricSpace Y] {π : X → Y}
+  {f : X → ℝ} {C : ℝ} [MeasurableSpace X] [MeasurableSpace Y] [BorelSpace Y] {ι : Type u_3} {l : Filter ι}
+  {μ : ι → MeasureTheory.FiniteMeasure X} {ν : MeasureTheory.FiniteMeasure X}
+  (h : ∀ᵐ (x : X) ∂↑ν, SLE.RelativeTestAt π f x) (hm : Measurable π) (hf : Measurable f) (hC : ∀ (x : X), ‖f x‖ ≤ C)
+  (hw : Filter.Tendsto (fun i => (μ i).map π) l (nhds (ν.map π))) :
+  Filter.Tendsto (fun i => ∫ (x : X), f x ∂↑(μ i)) l (nhds (∫ (x : X), f x ∂↑ν))
+SLE.tendsto_restrict_of_null_frontier.{u_1, u_2} {X : Type u_1} {ι : Type u_2} [MetricSpace X] [MeasurableSpace X]
+  [BorelSpace X] {l : Filter ι} {μ : ι → MeasureTheory.FiniteMeasure X} {ν : MeasureTheory.FiniteMeasure X}
+  (hw : Filter.Tendsto μ l (nhds ν)) {s : Set X} (hs : MeasurableSet s) (hn : ↑ν (frontier s) = 0) :
+  Filter.Tendsto (fun i => (μ i).restrict s) l (nhds (ν.restrict s))
+SLE.diameter_degreeOne : SLE.DegreeOne SLE.diameter
+SLE.extent_degreeOne : SLE.DegreeOne Thesis.Rooted.extent
+SLE.Ordinary.gauge_scale {κ : ℝ} (B : SLE.Ordinary κ) {G : Thesis.Rooted.Curve → ℝ} (hm : Measurable G)
+  (hg : SLE.DegreeOne G) {a : ℝ} (ha : 0 < a) {S : Set ℝ} (hS : MeasurableSet S) :
+  (B.law 0) {x | a * G x ∈ S} = ENNReal.ofReal (a ^ (8 / κ - 1)) * (B.law 0) (G ⁻¹' S)
+SLE.Ordinary.gauge_no_atoms {κ : ℝ} (B : SLE.Ordinary κ) {G : Thesis.Rooted.Curve → ℝ} (hm : Measurable G)
+  (hg : SLE.DegreeOne G) {s : ℝ} (hs : 0 < s) : (B.law 0) {x | G x = s} = 0
+SLE.Ordinary.gauge_tail {κ : ℝ} (B : SLE.Ordinary κ) {G : Thesis.Rooted.Curve → ℝ} (hm : Measurable G)
+  (hg : SLE.DegreeOne G) {s : ℝ} (hs : 0 < s) :
+  (B.law 0) {x | s < G x} = ENNReal.ofReal (s ^ (-(8 / κ - 1))) * (B.law 0) {x | 1 < G x}
+SLE.Ordinary.gauge_endpoint {κ : ℝ} (B : SLE.Ordinary κ) {G : Thesis.Rooted.Curve → ℝ} (hc : Continuous G)
+  (hg : SLE.DegreeOne G) {C : ℝ} (hC : 0 < C) (hb : ∀ (x : Thesis.Rooted.Curve), G x ≤ C * Thesis.Rooted.extent x)
+  {s : ℝ} (hs : 0 < s) :
+  ∃ ν, ↑ν = (B.law 0).restrict {x | s < G x} ∧ Filter.Tendsto (B.gaugeChords G s) (nhdsWithin 0 (Set.Ioi 0)) (nhds ν)
+SLE.Ordinary.diameter_endpoint {κ : ℝ} (B : SLE.Ordinary κ) {s : ℝ} (hs : 0 < s) :
+  ∃ ν,
+    ↑ν = (B.law 0).restrict {x | s < SLE.diameter x} ∧
+      Filter.Tendsto (B.gaugeChords SLE.diameter s) (nhdsWithin 0 (Set.Ioi 0)) (nhds ν)
+SLE.Ordinary.diameter_no_atoms {κ : ℝ} (B : SLE.Ordinary κ) {s : ℝ} (hs : 0 < s) :
+  (B.law 0) {x | SLE.diameter x = s} = 0
+SLE.Ordinary.arc_extent_le_diameter (p : Thesis.Rooted.Arc) :
+  Thesis.Rooted.extent (SLE.observeArc p) ≤ SLE.diameter (SLE.observeArc p)
+SLE.Ordinary.diameter_mass {κ : ℝ} (B : SLE.Ordinary κ) {s : ℝ} (hs : 0 < s) :
+  0 < (B.law 0) {x | s < SLE.diameter x} ∧
+    (B.law 0) {x | s < SLE.diameter x} < ⊤ ∧
+      (B.law 0) {x | s < SLE.diameter x} = ENNReal.ofReal (s ^ (-(8 / κ - 1))) * (B.law 0) {x | 1 < SLE.diameter x}
+PathChecks.same_curve : Thesis.Rooted.quotientPath PathChecks.retimed = Thesis.Rooted.quotientPath PathChecks.segment
+PathChecks.midpoint_fails : ¬SLE.RelativeTest Thesis.Rooted.quotientPath PathChecks.midpoint
+PathChecks.reverse_separated :
+  1 ≤ dist (Thesis.Rooted.quotientPath PathChecks.segment) (Thesis.Rooted.quotientPath PathChecks.backwards)
+EndpointChecks.clock_on_simple_roots {p q : Thesis.Rooted.Root} (hp : Thesis.Rooted.SimpleRoot p)
+  (hq : Thesis.Rooted.SimpleRoot q) :
+  Thesis.Rooted.forgetSpeed p = Thesis.Rooted.forgetSpeed q ↔ ∃ σ, ↑↑p = ContinuousMap.comp (↑↑q) (↑σ).toContinuousMap
+EndpointChecks.admissible_simple (a : ℝ) (ha : 0 < a) : Function.Injective ⇑↑(EndpointChecks.admissible a ha)
+EndpointChecks.arch_limit :
+  Filter.Tendsto (fun n => SLE.observeArc (EndpointChecks.admissible (1 / (↑n + 1)) ⋯)) Filter.atTop
+    (nhds (Thesis.Rooted.quotientPath EndpointChecks.arch))
+EndpointChecks.arch_not_represented : ¬∃ p, SLE.observeArc p = Thesis.Rooted.quotientPath EndpointChecks.arch
+EndpointChecks.boundary_matters :
+  Filter.Tendsto (fun n => EndpointChecks.mass (1 / (↑n + 1))) Filter.atTop (nhds (EndpointChecks.mass 0)) ∧
+    ¬Filter.Tendsto (fun n => (EndpointChecks.mass (1 / (↑n + 1))).restrict (Set.Ioi 0)) Filter.atTop
+        (nhds ((EndpointChecks.mass 0).restrict (Set.Ioi 0)))
+EndpointChecks.twice_diameter (B : SLE.Ordinary 2) :
+  (B.law 0) {x | 2 < SLE.diameter x} = ENNReal.ofReal (1 / 8) * (B.law 0) {x | 1 < SLE.diameter x}
+EndpointChecks.chart_without_inverse : SLE.extremalRadius (Metric.ball 0 1) 0 = 1

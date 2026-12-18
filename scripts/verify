@@ -1,0 +1,13 @@
+#!/bin/sh
+# Verify the library, tests, separate consumer, standalone claim and guide.
+set -eu
+cd "$(dirname "$0")/.."
+export PYTHONDONTWRITEBYTECODE=1
+./run lake --no-cache --wfail build SLE Tests BubbleClock Brackets
+# Limit simultaneous imported Mathlib environments during replay on small machines.
+export LEAN_NUM_THREADS="${SLE_CHECK_THREADS:-1}"
+./run lake env python3 scripts/audit.py
+python3 scripts/check_consumer.py
+./run lake env python3 scripts/check_claim.py
+./run lake env python3 scripts/check_supplement.py
+python3 scripts/guide.py
